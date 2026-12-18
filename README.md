@@ -1,127 +1,206 @@
 # AI–Biosecurity Governance Tabletop Exercise
 
-A browser-based training game built from the Module 1 case studies. Players work through three country cases (India, Kenya, Mexico or Viet Nam) and then a shared international case (Case 4), which is decided by a vote in seminar sessions.
+A browser-based training exercise on AI and biosecurity governance. Players take one of four country scenarios (India, Kenya, Mexico or Viet Nam), work through three cases, then decide a shared international case together by vote.
 
-- `index.html`: the player page.
-- `coordinator.html`: the coordinator page (create sessions, watch progress, run the Case 4 vote, download data).
-- `cases.js`, `case2.js`, `case3.js`, `case4.js`: case content. Case 4 is a **placeholder** until the international case document arrives.
-- `supabase/schema.sql`: the database setup script.
-- `config.js`: your Supabase URL and public key.
+- **Play**: <https://demo-gits-it.github.io/ai-biosecurity-tabletop/>
+- **Coordinator page**: <https://demo-gits-it.github.io/ai-biosecurity-tabletop/coordinator.html>
 
-The site is plain HTML, CSS and JavaScript, with no build step. Data is stored in **Supabase** (free plan).
+All scenarios are fictional composites. The exercise contains no pathogen engineering, laboratory procedures or operationally sensitive details.
+
+## Contents
+
+1. [How the exercise works](#how-the-exercise-works)
+2. [Running a seminar or webinar](#running-a-seminar-or-webinar)
+3. [Saved versions and going back](#saved-versions-and-going-back)
+4. [Project files](#project-files)
+5. [Setting up the database (Supabase)](#setting-up-the-database-supabase)
+6. [What is stored](#what-is-stored)
+7. [Changing the content](#changing-the-content)
+8. [Troubleshooting](#troubleshooting)
 
 ---
 
-## 1. Create the Supabase project (one time)
+## How the exercise works
 
-1. Go to <https://supabase.com>, sign up (free; GitHub sign-in works), and click **New project**.
-2. Fill in:
-   - **Name**: e.g. `biosecurity-tabletop`.
-   - **Database password**: generate one and save it somewhere safe. The site doesn't need it, but you may need it later.
-   - **Region**: the one closest to your participants (e.g. *South Asia (Mumbai)*).
-   - **Plan**: Free.
-3. Wait a minute or two for the project to finish setting up.
+| Step | What happens |
+|---|---|
+| Start | The player enters their name, email and country, and chooses **Join a session** (with a code) or **Play alone** |
+| Cases 1–3 | For each case: read the scenario, then pick an answer for six decision areas. A hint is available, but using it caps that area at 1 point |
+| Scoring | Each area scores 0, 1 or 2 points (12 per case). The model decision brief is shown after the score |
+| Case 4 | The international case. In a session, players wait until the coordinator opens it, then vote. Each vote needs a written reason. A tie goes to a revote |
+| Summary | Total out of 48, a message based on the score, and the areas to revisit |
 
-## 2. Create the tables and security rules
+## Running a seminar or webinar
 
-1. In the left sidebar, open **SQL Editor** and click **New query**.
-2. Open `supabase/schema.sql` from this project, copy **all** of it, paste it into the editor, and click **Run**.
-3. You should see *Success. No rows returned*. If you then open **Table Editor**, it should list `coordinators`, `sessions`, `participants`, `answers`, `case4_items`, `case4_votes`, `solo_players` and `solo_answers`.
+1. **The day before**: open the Supabase dashboard. Free projects are **paused after 7 days without activity**. If yours is paused, click **Restore**; it takes a few minutes.
+2. Open the coordinator page, sign in, and click **Create a new session**. Show the code on screen.
+3. Players open the site, click **Start**, choose **Join a session**, and enter the code, their name, email and country.
+4. Watch progress on the coordinator page. Players who finish Cases 1–3 wait in a waiting room.
+5. When the room is ready, click **Open Case 4**. Anyone still on Cases 1–3 joins Case 4 when they finish.
+6. Players discuss and vote, with a reason for each choice. Tallies appear live on your page.
+7. Click **Close voting round**. Areas with a clear winner are decided; ties go to a revote between the tied options. Close again until everything is decided.
+8. Players then see the session's answers, the score against the model answer, and their summary.
+9. Download the data (CSV buttons on the coordinator page). Exported files contain names and emails, so store them securely and never upload them to GitHub.
 
-Run the script only once. Running it again fails because the tables already exist.
+Players need an internet connection throughout.
 
-## 3. Allow players to join without an account
+## Saved versions and going back
 
-Players don't create accounts. They get an anonymous sign-in, so the database knows whose answers are whose.
+Every working version of the site is saved on GitHub with a version name (a *tag*). You can see them all under **Releases** on the repository page.
 
-1. Go to **Authentication**, then **Sign In / Providers** (on some dashboards: **Providers**, or **Settings**).
-2. Turn on **Allow anonymous sign-ins** and save.
+| Version | What it is |
+|---|---|
+| `v1.0` | First working version: Cases 1–3, Case 4 placeholder with voting, Supabase connected, original design |
 
-## 4. Add coordinators
+### Download an old version
 
-Only approved coordinators can create sessions. For each coordinator:
+Open **Releases**, pick the version, and click **Source code (zip)**. This only gives you a copy; the live site does not change.
 
-1. Go to **Authentication**, then **Users**, then **Add user**, then **Create new user**.
-2. Enter their email and a password. Tick **Auto Confirm User**, then click **Create user**.
-3. Open **SQL Editor** and run the query below, with their email in place of the example:
+### Put an old version back on the live site
+
+Run these in PowerShell inside the project folder. Replace `v1.0` with the version you want.
+
+```powershell
+git checkout v1.0 -- .
+```
+
+```powershell
+git commit -m "Go back to v1.0"
+```
+
+```powershell
+git push
+```
+
+GitHub Pages updates the live site within a minute or two. This adds a new step to the history rather than deleting anything, so the newer version is still there if you change your mind. Files that were added after that version stay in the folder; delete them by hand if they get in the way.
+
+### Save a new version
+
+When the site is in a state you want to keep:
+
+```powershell
+git tag -a v1.1 -m "Short description of this version"
+```
+
+```powershell
+git push origin v1.1
+```
+
+Then add a row to the table above.
+
+## Project files
+
+| File | Purpose |
+|---|---|
+| `index.html`, `app.js` | The player page |
+| `coordinator.html`, `coordinator.js` | The coordinator page: sessions, progress, Case 4 vote, data downloads |
+| `cases.js`, `case2.js`, `case3.js`, `case4.js` | Case content. Case 4 is a placeholder until the international case is added |
+| `style.css` | The design |
+| `db.js` | Database connection and CSV export helpers |
+| `config.js` | Supabase project URL and public key |
+| `supabase/schema.sql` | Database tables and security rules |
+
+The site is plain HTML, CSS and JavaScript with no build step, hosted free on GitHub Pages. Data is stored in Supabase (free plan).
+
+## Setting up the database (Supabase)
+
+This project is already connected. These steps are for setting up a new database from scratch.
+
+### 1. Create the project
+
+1. Go to <https://supabase.com>, sign up (free), and click **New project**.
+2. Choose a name, generate a database password (keep it in a password manager; the site doesn't need it), the region closest to your participants, and the **Free** plan.
+3. Wait a minute or two for it to finish.
+
+### 2. Create the tables
+
+1. Open **SQL Editor**, then **New query**.
+2. Paste in all of `supabase/schema.sql` and click **Run**. You should see *Success. No rows returned*.
+
+Run it only once; a second run fails because the tables already exist.
+
+### 3. Allow anonymous sign-ins
+
+Players don't create accounts; they get an anonymous sign-in so their answers stay separate.
+
+Go to **Authentication**, then **Sign In / Providers**, turn on **Allow anonymous sign-ins**, and save.
+
+### 4. Add coordinators
+
+Only approved coordinators can create sessions. For each one:
+
+1. **Authentication**, then **Users**, then **Add user**, then **Create new user**. Enter the email and a password, tick **Auto Confirm User**, and create.
+2. In **SQL Editor**, run:
 
    ```sql
    insert into public.coordinators (user_id, email)
    select id, email from auth.users where email = 'coordinator@example.org';
    ```
 
-To remove a coordinator: `delete from public.coordinators where email = 'coordinator@example.org';`
+To remove one: `delete from public.coordinators where email = 'coordinator@example.org';`
 
-## 5. Connect the site
+### 5. Connect the site
 
-1. In Supabase, click **Connect** (top bar), or go to **Project Settings**, then **API Keys** / **Data API**.
-2. Copy the **Project URL** (`https://xxxx.supabase.co`).
-3. Copy the **anon** key (labelled *legacy*) or the **publishable** key (`sb_publishable_…`). Either works.
-4. Paste both into `config.js`:
+Copy the **Project URL** and the **publishable** key (`sb_publishable_…`) from **Project Settings**, then **API Keys**, into `config.js`:
 
-   ```js
-   const SUPABASE_URL = "https://xxxx.supabase.co";
-   const SUPABASE_ANON_KEY = "eyJ...";   // or "sb_publishable_..."
-   ```
+```js
+const SUPABASE_URL = "https://xxxx.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_...";
+```
 
-The anon/publishable key is designed to be public, and the row-level security rules protect the data. **Never** put the `service_role` / secret key in this project, and never commit it to GitHub.
+The publishable key is meant to be public; the security rules protect the data. **Never** put the `service_role` or secret key in this project.
 
-## 6. Try it locally
-
-Serve the folder rather than double-clicking the file:
+### Try it on your computer
 
 ```powershell
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000> (player) and <http://localhost:8000/coordinator.html> (coordinator).
-
-A quick end-to-end check:
-
-1. Sign in as a coordinator and click **Create a new session**. Note the code.
-2. In a second browser window (or a private window), choose **Join a session**, enter the code, and play Cases 1–3.
-3. The coordinator page shows the player and their progress. Click **Open Case 4**.
-4. The player votes, with a reason for each choice. The coordinator clicks **Close voting round**.
-5. Download the CSVs from the coordinator page.
-
----
-
-## Running a seminar or webinar
-
-1. **The day before**: open the Supabase dashboard. Free projects are **paused after 7 days without activity**; if yours is paused, click **Restore** / **Resume**. Restoring takes a few minutes.
-2. Open the coordinator page, sign in, and click **Create a new session**. Show the code on screen.
-3. Players open the site, click **Start**, choose **Join a session**, and enter the code, their name, email and country.
-4. Watch progress on the coordinator page. Players who finish Cases 1–3 wait in a waiting room.
-5. When the room is ready, click **Open Case 4**. Anyone still on Cases 1–3 joins Case 4 when they finish.
-6. Players discuss, vote, and must write a reason for each choice. The tallies and reasons appear live for you.
-7. Click **Close voting round**. Criteria with a clear winner are decided. Ties go to a **revote** between the tied options, and you close again until every criterion is decided.
-8. Players then see the session's answers, the score against the model answer, and their final summary.
-9. Download the data: participants, answers for Cases 1–3, Case 4 votes with reasons, and Case 4 results.
-
-Solo players (who choose **Play alone**) are stored in separate tables (`solo_players`, `solo_answers`). Download them from the **Solo play data** buttons on the coordinator page.
-
-You can also export any table from **Table Editor**: open the table and use **Export**, then **CSV**.
+Then open <http://localhost:8000> and <http://localhost:8000/coordinator.html>.
 
 ## What is stored
 
 | Table | Contents |
 |---|---|
 | `participants` | Name, email, country, session, join time, time they finished Cases 1–3 |
-| `answers` | Each Case 1–3 answer: case, criterion, chosen option, points, whether the hint was used, time |
-| `case4_votes` | Each Case 4 vote: criterion, round, option, points, **reason**, time |
-| `case4_items` | The session's decided Case 4 answer per criterion and how many rounds it took |
-| `solo_players`, `solo_answers` | The same for solo play (Case 4 answers include the reason) |
+| `answers` | Each Case 1–3 answer: case, decision area, chosen option, points, whether the hint was used |
+| `case4_votes` | Each Case 4 vote: decision area, round, option, points, reason |
+| `case4_items` | The session's decided Case 4 answer per decision area, and how many rounds it took |
+| `solo_players`, `solo_answers` | The same for people who play alone |
 
-Players see a consent notice before they start. Store exported CSVs securely, because they contain names and emails.
+Players agree to a consent notice before they start.
+
+### Clearing test data
+
+To remove a test session (replace the code), run in **SQL Editor**:
+
+```sql
+delete from case4_votes  where session_id in (select id from sessions where code = '894001');
+delete from case4_items  where session_id in (select id from sessions where code = '894001');
+delete from answers      where participant_id in (select p.id from participants p join sessions s on s.id = p.session_id where s.code = '894001');
+delete from participants where session_id in (select id from sessions where code = '894001');
+delete from sessions     where code = '894001';
+```
+
+## Changing the content
+
+- **Case 4**: in `case4.js`, replace `data` with the international case (same shape as a country entry in `case3.js`), replace `criteria` and `bands` if its rubric differs, and set `placeholder: false`.
+- **Cases 1–3**: edit the matching `case*.js` file. Each decision area needs exactly one 2-point option.
+
+Save a new version (see above) before big changes.
 
 ## Troubleshooting
 
-- **"Anonymous sign-ins are disabled"**: do step 3.
-- **"This account is not an approved coordinator"**: do step 4.3 for that email.
-- **"permission denied for table …"**: re-run the *Grants* block at the end of `schema.sql`.
-- **"Session code not found"**: check the code, and that the session hasn't moved on to Case 4. Players can only join while a session is in its Cases 1–3 stage.
-- **Nothing loads or the site says "Not connected to a database"**: check `config.js`, and that the project isn't paused.
+| Message | Fix |
+|---|---|
+| "Anonymous sign-ins are disabled" | Turn them on (setup step 3) |
+| "This account is not an approved coordinator" | Add the email to `coordinators` (setup step 4) |
+| "permission denied for table …" | Re-run the *Grants* block at the end of `schema.sql` |
+| "Session code not found" | Check the code. Players can only join while the session is still on Cases 1–3 |
+| Nothing loads, or "Not connected to a database" | Check `config.js`, and that the Supabase project isn't paused |
 
-## Updating Case 4
+## Known limitations
 
-Edit `case4.js`: replace `data` with the international case (same shape as a country entry in `case3.js`), and replace `criteria`/`bands` if its rubric differs. Then set `placeholder: false`.
+- Refreshing the page mid-game starts the player again from Case 1.
+- Case 4 uses Case 3 content as a placeholder.
+- The case content should be reviewed by a subject expert before wider use.
