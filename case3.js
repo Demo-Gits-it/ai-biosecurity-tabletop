@@ -1,0 +1,295 @@
+// Case 3 · The Meridian Diversion — content from the Case 3 facilitator document.
+// criteria and bands are the Case 3 document's own scoring rubric (verbatim descriptors).
+// Option p = points (0/1/2) against that rubric; exactly one 2-point option per criterion.
+
+const QUESTIONS_3 = [
+  "Who should coordinate the national response, and which institution should lead each separate workstream: public health, animal health where relevant, customs, criminal investigation, intelligence, cyber forensics, data governance and foreign affairs?",
+  "What immediate steps should prevent further loss or release while preserving lawful movement of unrelated public-health supplies?",
+  "How should the authorities establish the identity, legal classification, quantity, ownership, custody and last verified location of each consignment?",
+  "Which national legal instruments apply to the particular material and transaction? Which are conditional, and which are not engaged on the current facts?",
+  "When should the matter move from routine administrative review to a criminal investigation or national-security coordination process?",
+  "How should the government preserve digital evidence and obtain records from the logistics provider and subcontractors without allowing the provider to control the investigation?",
+  "What information can be shared with foreign partners, customs counterparts, law-enforcement bodies and international organisations, and through which lawful channels?",
+  "Do the facts trigger a public-health event assessment or IHR notification, or is the present incident primarily one of diversion and national security?",
+  "How should the BWC and UNSCR 1540 obligations inform the response without treating them as domestic incident-command procedures?",
+  "Who is authorised to communicate publicly, and what can be said without prejudging the investigation?",
+  "What conditions must be met before the pending consignment or wider MERIDIAN network can resume normal operation?",
+  "What permanent inter-ministerial mechanism, written protocol, information-sharing arrangement and accountability structure should follow this incident?",
+];
+
+const CASE3 = {
+  name: "The Meridian Diversion",
+  story: "MERIDIAN is a fictional international public-health reference network. It supports accredited public reference laboratories and selected animal-health institutions in several countries. The network moves sealed biological reference materials, related quality-control materials and specialised storage or monitoring equipment under documented institutional approvals. The precise contents and legal classification of each consignment differ by country and are not specified in this exercise.\n\nA shared logistics provider operates a digital system called the Meridian Chain. The system records procurement approvals, consignee identities, regulatory clearances, customs status, handover receipts and inventory acknowledgements. The platform is an administrative record system. It does not determine the legal classification of a material, authorise a shipment, or replace official customs or institutional records.\n\nA joint integrity review finds that two consignments are marked as delivered to public reference laboratories whose receiving officers deny taking custody. A third consignment was reconsigned to a private intermediary not named in the original approvals. Two separate authorities identify the same permit reference on records for different consignments. A digital endorsement appears under the credentials of a former official whose authorisation ended months earlier. The logistics provider says the changes were made under an emergency rerouting arrangement, but cannot produce the approval or identify the public official who authorised it.\n\nThe evidence is no longer just a data-quality anomaly. Independent source records corroborate deliberate alteration of consignee and receipt information. A foreign partner has identified a related reference number in a separate jurisdiction. These facts create credible indicators of intentional diversion or coordinated interference. They do not establish who directed it, where every consignment is now located, what the contents have been used for, or whether anyone has been exposed.\n\nOne further consignment remains under official border control pending routine release review. A request to release it has arrived using the same disputed authorisation chain. The provider warns that interrupting all MERIDIAN shipments could disrupt legitimate public-health and animal-health reference services. A journalist has obtained a screenshot and asks whether biological materials have been stolen for hostile use. A foreign partner asks for a joint government statement and urgent evidence exchange.\n\nThe governments must act before the next release decision, but they must not convert suspicion into a premature finding of bioterrorism, a confirmed biological-weapons violation or a public-health emergency.",
+
+  criteria: [
+    { id: "coord", title: "National coordination and command",
+      hint: "Name who convenes the response and who decides each separate issue. Coordinating is not the same as taking over another body’s statutory role.",
+      rubric: ["No accountable coordinator; agencies issue conflicting instructions.", "Coordinator identified but decision rights and hand-offs are incomplete.", "Clear national coordinator, sector leads, statutory limits and common decision record."] },
+    { id: "custody", title: "Chain of custody and immediate protection",
+      hint: "Secure the specific consignment and its records through the competent authority, without stopping unrelated legitimate supplies.",
+      rubric: ["No hold or evidence preservation; uncontrolled release continues.", "Some records or consignments secured, but scope/authority is unclear.", "Targeted lawful hold, verified custody map, preservation and continuity measures."] },
+    { id: "legal", title: "Legal classification and authority",
+      hint: "Classify the actual item and transaction first. A law applies only when its trigger is met, not because the case sounds serious.",
+      rubric: ["Assumes all materials are controlled or invokes irrelevant laws.", "Identifies some applicable frameworks but leaves key triggers unresolved.", "Item- and transaction-specific classification; correct authority and limits explained."] },
+    { id: "invest", title: "Investigation and intelligence",
+      hint: "Who has investigative jurisdiction, who holds the evidence, and what has actually been proven so far?",
+      rubric: ["No investigation route or premature attribution.", "Investigation begins but evidence owners/thresholds are unclear.", "Competent investigative route, independent evidence preservation and cautious attribution."] },
+    { id: "intl", title: "International coordination",
+      hint: "Foreign engagement needs a lawful channel. Non-proliferation treaties and the IHR serve different purposes.",
+      rubric: ["No lawful information-sharing path or indiscriminate disclosure.", "Foreign contact made but scope/confidentiality unclear.", "MEA/MFA/SRE or equivalent channel identified; BWC/1540 and IHR treated distinctly."] },
+    { id: "comms", title: "Public communication and continuity",
+      hint: "One voice, a clear line between what is established and what is not, and verified services kept running.",
+      rubric: ["Premature claim, panic or blanket shutdown.", "Qualified statement but unclear approval/continuity.", "Single evidence-based statement; legitimate services maintained through verified routes."] },
+  ],
+
+  bands: [
+    [10, "Robust national coordination"],
+    [7, "Workable with material gaps"],
+    [4, "Fragmented response"],
+    [0, "Unsafe or legally confused response"],
+  ],
+
+  countries: {
+    India: {
+      code: "3A", title: "The State Reference Consignment",
+      scenario: "A consignment of sealed reference materials intended for a public reference laboratory in an Indian state is recorded as delivered in the Meridian Chain. The laboratory’s receiving officer denies taking custody, and the state health department cannot locate the receipt in its inventory system. A second consignment, intended for another state laboratory, is shown in customs records as having been reconsigned to a private intermediary. The reconsignment appears to have relied on a central approval reference bearing the digital credentials of a former state official.\n\nThe Central Board of Indirect Taxes and Customs identifies a duplicate permit reference across two records. The logistics provider says a national-level emergency rerouting instruction was received, but neither the State Government nor the relevant central ministry can locate such an instruction. One related consignment remains in customs custody. A foreign supplier has sent the Ministry of External Affairs a separate record showing a matching reference number in a transaction involving another jurisdiction.\n\nThe State Government asks the Union Government to take over the entire incident. The Union Ministry of Health and Family Welfare is asked to confirm whether the matter is a biological emergency. The Ministry of Home Affairs receives a separate request to assess whether the evidence indicates deliberate diversion or a national-security concern. The public-health reference laboratory warns that a blanket freeze on all reference-material imports could interrupt routine diagnostic quality assurance.",
+      know: [
+        "The receiving laboratory denies custody; its inventory and the logistics platform disagree.",
+        "A private intermediary appears as the revised consignee on a second shipment, but it is not named in the original institutional approval.",
+        "A former official’s digital credentials appear on the disputed endorsement.",
+        "One related consignment remains under customs control.",
+        "No confirmed disease event, exposure or biological release has been reported.",
+        "The statutory classification of the reference materials and any controlled-item status have not yet been determined.",
+      ],
+      questions: QUESTIONS_3,
+      frameworks: [
+        { name: "MoHFW biological-disaster role and State responsibility", core: true },
+        { name: "NCDC / IDSP / PHEOC / NJORT", core: true },
+        { name: "MHA / NDMA / NDRF / disaster-management architecture", core: true },
+        { name: "CBIC / Customs and relevant health regulator", core: true },
+        { name: "WMD Act 2005 and strategic-trade controls, if triggered", core: true },
+        { name: "MEA / BWC / UNSCR 1540", core: true },
+        { name: "SCOMET as the automatic lead framework", core: false },
+        { name: "IBSC/DBT approval as the incident-command route", core: false },
+        { name: "Immediate NIA takeover", core: false },
+        { name: "Automatic NDRF deployment", core: false },
+        { name: "Automatic IHR notification", core: false },
+        { name: "A blanket halt on every reference-material import", core: false },
+      ],
+      brief: "The State Government retains primary responsibility for the local public-health and police response. MoHFW will coordinate the national biological-disaster and technical assessment through NCDC/IDSP and relevant scientific agencies. CBIC/customs will maintain the official hold on the pending consignment and preserve border records. MHA will coordinate the national-security assessment and determine the appropriate investigative route. MEA will manage authorised foreign-government and treaty engagement. SCOMET and the WMD Act will be considered only if the actual item, transaction and statutory criteria trigger them. No outbreak, exposure or hostile biological use is confirmed.",
+      options: {
+        coord: [
+          { t: "Joint mechanism: the State keeps its primary role; MoHFW coordinates via NCDC; MHA, CBIC and MEA lead their own tracks; one signed decision record", p: 2 },
+          { t: "MoHFW is named national coordinator, and other ministries are asked to help as needed while their roles are worked out", p: 1 },
+          { t: "The Union Government takes over the entire incident, as the State requests, with each ministry issuing its own instructions", p: 0 },
+          { t: "NDMA leads it as a national biological disaster, deploying NDRF teams to the state laboratories and directing State police and customs officers from Delhi", p: 0 },
+        ],
+        custody: [
+          { t: "Official customs hold on the pending consignment; preserve manifests and release records; map last verified custody; keep unrelated supplies moving", p: 2 },
+          { t: "Freeze every reference-material import nationwide and collect the provider’s delivery records until the investigation into the missing consignments ends", p: 1 },
+          { t: "Release the pending consignment once the provider produces its emergency rerouting instruction, to avoid service disruption", p: 0 },
+        ],
+        legal: [
+          { t: "Classify each item and transaction first; check SCOMET or the WMD Act 2005 only if an export, a listed item or a statutory definition is engaged", p: 2 },
+          { t: "Customs and health import rules apply; whether SCOMET or the WMD Act 2005 is engaged can be settled later in the investigation", p: 1 },
+          { t: "Treat the reference materials as SCOMET-controlled biological weapons under the WMD Act 2005 from the outset", p: 0 },
+          { t: "Route the matter through the laboratory’s IBSC and DBT biosafety approvals, since those committees already oversee the reference materials it receives", p: 0 },
+        ],
+        invest: [
+          { t: "Refer forgery and credential misuse to State Police, a central agency only if jurisdiction is met; obtain platform logs independently of the vendor", p: 2 },
+          { t: "Ask State Police to examine the disputed endorsement and the former official’s credentials, relying on the logistics provider to collect and review its own logs", p: 1 },
+          { t: "Hand the case to NIA immediately and announce that an organised group has diverted biological materials from the state laboratories", p: 0 },
+        ],
+        intl: [
+          { t: "MEA handles the foreign supplier and treaty engagement through authorised channels; BWC/1540 frame it; IHR only if a health event exists", p: 2 },
+          { t: "Officials email the foreign supplier directly to compare consignment records and ask what else it knows about the intermediary", p: 1 },
+          { t: "Notify WHO under the IHR straight away and share the full investigation file, including customs records and suspects, with every partner country that asks", p: 0 },
+        ],
+        comms: [
+          { t: "One authorised statement: a custody discrepancy is under investigation, the consignment is under official control, no exposure; lawful supplies continue", p: 2 },
+          { t: "The health and home ministries each brief the media that the matter is under review, while import approvals are paused case by case", p: 1 },
+          { t: "Confirm to the journalist that biological materials appear to have been stolen and could be intended for hostile use", p: 0 },
+        ],
+      },
+    },
+
+    Kenya: {
+      code: "3B", title: "The Missing Biobank Transfer",
+      scenario: "A sealed consignment intended for a Kenya CDC-supported public-health reference facility is recorded as received in the Meridian Chain. The facility’s receiving team denies receipt, and the Centre’s inventory record does not show the material. A separate border record indicates that the consignee was changed to a private intermediary shortly before the consignment was cleared. The logistics provider says it received a national emergency instruction but cannot produce the authorising document.\n\nThe Kenya CDC Order 2026 gives the Centre functions involving national biosecurity and biosurveillance, laboratory biosecurity, secure handling, storage and transport of pathogens and biological materials, biobanks, zoonotic surveillance and public-health risks at points of entry. The county health department says that the consignment was intended to support a county referral service. The Ministry of Health’s technical team, the Centre and the county are not working from the same inventory record.\n\nKRA’s customs record contains a revised consignee name that does not match the receiving facility’s records. DCI has received a preliminary complaint about suspected false documentation. An overseas partner asks the Ministry of Foreign Affairs for a national response and confirmation that similar consignments remain protected. The National Security Council is asked to consider whether the evidence represents a wider national-security issue.",
+      know: [
+        "The Kenya CDC-supported receiving facility denies custody; the national inventory does not show receipt.",
+        "The consignee was changed shortly before customs release; the authorisation record is incomplete.",
+        "The county health department says the consignment was expected for a public-health referral function.",
+        "DCI has received a preliminary complaint concerning suspected false documentation.",
+        "No confirmed exposure, outbreak or release has been reported.",
+        "The exact material classification and applicable import or transfer permit pathway must be verified.",
+      ],
+      questions: QUESTIONS_3,
+      frameworks: [
+        { name: "Kenya CDC Order 2026", core: true },
+        { name: "Kenya CDC Board governance", core: true },
+        { name: "KRA Customs and Border Control", core: true },
+        { name: "DCI / National Police Service Act", core: true },
+        { name: "Constitution Article 240: National Security Council", core: true },
+        { name: "Biosafety Act 2009 / NBA", core: false },
+        { name: "Assuming a comprehensive Kenyan strategic-trade licence system", core: false },
+        { name: "Immediate IHR notification", core: false },
+      ],
+      brief: "Kenya CDC will coordinate the national health-security and biological-material accountability assessment with the Ministry of Health and affected county. KRA will preserve the customs record and maintain any legally justified hold on related consignments. DCI will investigate suspected false documentation and diversion within its mandate. The National Security Council will be engaged only if facts support a national-security dimension. The legal team will identify the actual statutory controls applicable to the material and transaction; it will not assume a universal strategic-trade licence. No exposure or outbreak is confirmed.",
+      options: {
+        coord: [
+          { t: "Kenya CDC coordinates health security under the 2026 Order with MoH and the county; KRA, DCI and foreign affairs lead their tracks; one incident log", p: 2 },
+          { t: "Kenya CDC is named lead under its 2026 Order and asks the Ministry of Health, the county, KRA and DCI to support, with decision rights still to be agreed later", p: 1 },
+          { t: "The National Security Council takes operational command and directs Kenya CDC, KRA and DCI on each decision in the case", p: 0 },
+          { t: "Each body works from its own records, with MoH, Kenya CDC and the county sending separate instructions to the facility", p: 0 },
+        ],
+        custody: [
+          { t: "KRA preserves declarations and amendments and holds related consignments lawfully; CDC, county and customs records become one custody chronology", p: 2 },
+          { t: "Ask the logistics provider to stop further MERIDIAN deliveries and send copies of its handover records to Kenya CDC", p: 1 },
+          { t: "Accept the Meridian Chain record of receipt and close the file once the facility re-checks its own storage", p: 0 },
+        ],
+        legal: [
+          { t: "Identify the actual health, customs, criminal and security provisions for this item and transaction; record gaps as not identified in reviewed sources", p: 2 },
+          { t: "Kenya CDC’s biosecurity functions apply; the import or transfer permit route can be determined after the investigation", p: 1 },
+          { t: "Apply the Biosafety Act 2009 through the National Biosafety Authority as the governing control regime for the material", p: 0 },
+          { t: "Use Kenya’s strategic-trade licensing system for biological materials, the equivalent of India’s SCOMET procedure, with KRA as the licensing authority", p: 0 },
+        ],
+        invest: [
+          { t: "DCI investigates false documentation and diversion within its mandate, with ODPP as required; evidence is preserved independently of the provider", p: 2 },
+          { t: "DCI opens a file on the false-documentation complaint, while the logistics provider conducts its own internal review of the access records and reports back", p: 1 },
+          { t: "Announce that a criminal network has diverted national biobank materials and name the private intermediary publicly", p: 0 },
+        ],
+        intl: [
+          { t: "The foreign affairs ministry answers the partner via lawful channels; BWC/1540 give context; IHR only if a health event or exposure is established", p: 2 },
+          { t: "Kenya CDC emails the overseas partner a summary of the incident together with its inventory records", p: 1 },
+          { t: "Make an immediate IHR notification and share the raw DCI evidence with the overseas partner on request", p: 0 },
+        ],
+        comms: [
+          { t: "One statement: a custody and authorisation discrepancy is under joint investigation, border and health bodies coordinate, no exposure confirmed", p: 2 },
+          { t: "Kenya CDC confirms an investigation is under way, while the county separately advises facilities to delay all referrals", p: 1 },
+          { t: "Tell the public that national biobank materials have been compromised in a possible biological attack and that all reference-material transfers are suspended", p: 0 },
+        ],
+      },
+    },
+
+    Mexico: {
+      code: "3C", title: "The Unnamed Recipient",
+      scenario: "A sealed consignment intended for a federal public reference institution in Mexico is marked as delivered in the Meridian Chain. The institution denies receiving it. A customs record shows that the recipient was changed shortly before release to a private research intermediary. The amended record cites a sanitary or trade authorisation number that the original public institution does not recognise. The logistics provider says the change was approved as part of a cross-border continuity arrangement.\n\nThe Secretaría de Salud asks whether the contents fall within a health-sector import or reference-material regime. The Secretaría de Economía is separately asked whether associated equipment or technical components fall under the current dual-use export-control agreement. A customs authority reports that the same permit reference appears against a second transaction. A state authority says it was asked to accept the delivery but has no record of authorising the recipient change.\n\nThe foreign supplier reports a linked intermediary name in another jurisdiction. The Secretariat of Foreign Affairs requests a common evidentiary record before approaching the foreign government. The Secretaría de Seguridad y Protección Ciudadana and Fiscalía General de la República are asked to assess suspected falsification and diversion. A proposal is made to convene the national security coordination mechanism, but health authorities warn that the contents and their public-health significance remain unverified.",
+      know: [
+        "The intended public reference institution denies receiving the consignment.",
+        "The consignee was changed to a private intermediary shortly before customs release.",
+        "The cited authorisation reference is not recognised by the original institution; the same reference appears on a separate transaction.",
+        "A state authority denies approving the recipient change.",
+        "A foreign supplier has identified a related intermediary in another jurisdiction.",
+        "No exposure, outbreak, confirmed release or biological-weapons purpose has been established.",
+      ],
+      questions: QUESTIONS_3,
+      frameworks: [
+        { name: "Secretaría de Salud / federal public-health reference institutions", core: true },
+        { name: "ANAM / customs and border authorities", core: true },
+        { name: "Secretaría de Economía dual-use export-control agreement", core: true },
+        { name: "Ley de Seguridad Nacional / Consejo de Seguridad Nacional", core: true },
+        { name: "FGR / competent investigative authorities", core: true },
+        { name: "SENASICA / DINESA", core: false },
+        { name: "LBOGM / CIBIOGEM", core: false },
+        { name: "Immediate BWC violation or IHR notification", core: false },
+      ],
+      brief: "The Secretariat of Health will lead assessment of the material’s public-health significance and institutional custody. ANAM/customs will preserve the official border record and maintain any legally justified hold. Secretaría de Economía will classify associated goods, software or technology under the operative dual-use instrument. The competent investigative authority will examine suspected falsification and diversion. The Consejo de Seguridad Nacional may coordinate the national-security dimension if the legal threshold is met, while SRE manages foreign cooperation. DINESA and CIBIOGEM are not activated on the present facts. No exposure, outbreak or hostile biological use is confirmed.",
+      options: {
+        coord: [
+          { t: "Joint federal process: Salud leads health significance and custody; customs/Economía, FGR, national security and SRE run separate workstreams", p: 2 },
+          { t: "Secretaría de Salud coordinates, with other agencies joining as issues arise and no agreed decision record", p: 1 },
+          { t: "Convene the Consejo de Seguridad Nacional as operational incident commander, directing health officials, customs and investigators on every decision", p: 0 },
+          { t: "CIBIOGEM convenes all agencies as the national biosecurity body, since the consignment holds biological material", p: 0 },
+        ],
+        custody: [
+          { t: "ANAM preserves declarations, amendments and permits; related consignments stay under official control; one federal–state custody chronology", p: 2 },
+          { t: "Ask the state authority and the logistics provider to send whatever records they hold to the Secretaría de Salud, and informally pause deliveries to the intermediary", p: 1 },
+          { t: "Accept the provider’s continuity arrangement and release the next consignment to the private intermediary on schedule", p: 0 },
+        ],
+        legal: [
+          { t: "Salud assesses the material; Economía checks associated items against the operative dual-use annex; DINESA and CIBIOGEM are not engaged", p: 2 },
+          { t: "A sanitary import regime applies to the consignment; whether the dual-use agreement covers the equipment is left open", p: 1 },
+          { t: "Activate DINESA and convene CIBIOGEM as the national biosecurity emergency mechanisms for the missing consignment", p: 0 },
+          { t: "Treat the material, the equipment and the platform data as all controlled under the dual-use export-control agreement", p: 0 },
+        ],
+        invest: [
+          { t: "Refer falsification and diversion to FGR or the competent authority; preserve platform, customs and supplier records independently; no attribution yet", p: 2 },
+          { t: "SSPC starts an inquiry, and the logistics provider is asked to identify for investigators who changed the recipient record", p: 1 },
+          { t: "Declare that the material was diverted for a biological-weapons purpose and seek the arrest of the private intermediary", p: 0 },
+        ],
+        intl: [
+          { t: "SRE coordinates the foreign request and mutual legal assistance; BWC/1540 frame the response; no IHR notification without a health event", p: 2 },
+          { t: "Customs officials contact their foreign counterparts directly to exchange the intermediary’s details and records before SRE has approached the foreign government", p: 1 },
+          { t: "Report a BWC violation to the treaty’s implementation unit and release the whole evidence file to the foreign supplier", p: 0 },
+        ],
+        comms: [
+          { t: "Joint federal health–security statement: records under investigation, no exposure or outbreak confirmed, no conclusion on intended use", p: 2 },
+          { t: "Salud says the matter is under review, while state officials comment separately on the recipient change", p: 1 },
+          { t: "Suspend all reference-material imports nationwide and announce a national biosecurity emergency while investigators trace the missing consignment", p: 0 },
+        ],
+      },
+    },
+
+    "Viet Nam": {
+      code: "3D", title: "The Transit-Licence Exception",
+      scenario: "A sealed consignment of biological reference material is recorded as transiting Viet Nam for onward delivery to an authorised public reference institution. The Meridian Chain states that the shipment was accepted under a valid consignee and end-user record. The official border record, however, shows a later change to a private intermediary. The intermediary’s name is not present in the original end-user documentation. The Ministry of Health’s licensing unit cannot immediately match the permit reference to the revised consignee.\n\nThe Ministry of Industry and Trade is asked to coordinate under Decree 259/2025/ND-CP on strategic trade control. The Ministry of Finance’s customs function reports that one transaction has a transit status while another has been recorded as a temporary import for re-export. The Ministry of Public Security is separately reviewing a digital access record associated with the change. The supplier says it was told that an emergency exception applied, but no official instruction has been located.\n\nA second country reports that the same private intermediary is linked to a consignee change there. A request is made to suspend all relevant transit activity immediately. The Ministry of Health warns that legitimate reference-material transfers support routine surveillance and laboratory readiness. The Government must determine which transaction is covered by the strategic-trade-control regime, whether any catch-all trigger applies, and who has authority to license, hold, investigate and communicate.",
+      know: [
+        "The transaction includes transit and a possible temporary-import-for-re-export leg; those are expressly within the transaction types addressed by Decree 259/2025/ND-CP where the goods meet its definition.",
+        "The original consignee differs from the private intermediary in the amended border record.",
+        "The Ministry of Health cannot match the cited permit reference to the changed consignee.",
+        "The Ministry of Finance/customs has identified two different transaction statuses in the records.",
+        "MPS is reviewing the digital access record; no cyber offence or hostile end-use has yet been established.",
+        "The precise item classification, ministry list and licensing authority must be verified against the official Vietnamese text and current detailed lists.",
+      ],
+      questions: QUESTIONS_3,
+      frameworks: [
+        { name: "Decree 259/2025/ND-CP", core: true },
+        { name: "Ministry of Health", core: true },
+        { name: "MOIT", core: true },
+        { name: "MOF / Customs", core: true },
+        { name: "MPS / national cybersecurity response", core: true },
+        { name: "MND / MFA", core: true },
+        { name: "HS code alone as sufficient", core: false },
+        { name: "Automatic application of catch-all controls", core: false },
+        { name: "Immediate IHR notification", core: false },
+        { name: "Blanket closure of all transit activity", core: false },
+      ],
+      brief: "MOH will determine whether the consignment matches its biological-agent/toxin control list. MOIT will coordinate the strategic-trade-control process under Decree 259, including any catch-all licensing question, while MOF/customs preserves the border record and prevents unauthorised onward movement. MPS will investigate the digital access issue under the cybersecurity and criminal framework; MND and MFA will participate where the decree and international-cooperation functions require. The item and transaction will be classified on actual characteristics, not labels alone. No exposure or outbreak is confirmed.",
+      options: {
+        coord: [
+          { t: "Inter-ministerial response under Decree 259: MOIT coordinates, MOH assesses the item, MOF/customs, MPS, MND and MFA keep their mandates; one record", p: 2 },
+          { t: "MOIT is named coordinator under Decree 259 and other ministries are asked to assist, but which one licenses, holds and investigates is left to be worked out", p: 1 },
+          { t: "MOIT directs every ministry as the sole licensing authority for all items in the consignment", p: 0 },
+          { t: "MPS takes over the whole incident because a digital access record is involved in the consignee change", p: 0 },
+        ],
+        custody: [
+          { t: "Customs preserves the declaration, HS code and transit status and stops onward movement of the suspect consignment; verified transfers continue", p: 2 },
+          { t: "Ask the supplier to delay onward delivery and produce its emergency-exception paperwork for the ministries", p: 1 },
+          { t: "Accept the supplier’s emergency-exception claim and let the consignment continue its transit to the intermediary", p: 0 },
+        ],
+        legal: [
+          { t: "Check the item against MOH’s detailed list by exact description and characteristics; apply Article 4 catch-all only with recorded suspicion evidence", p: 2 },
+          { t: "Decree 259 applies to the transit, but whether the item is listed or the catch-all applies is left unresolved", p: 1 },
+          { t: "Treat the HS code alone as proof that the item is a controlled biological agent under the detailed list", p: 0 },
+          { t: "Apply the 2025 Cybersecurity Law as the control regime for the biological material and its transit, since MPS is already reviewing the access record", p: 0 },
+        ],
+        invest: [
+          { t: "MPS preserves electronic evidence and assesses cyber or criminal thresholds; matching names are resolved, not assumed; MOH keeps item licensing", p: 2 },
+          { t: "MPS reviews the access record, while the supplier is asked to investigate its own subcontractor", p: 1 },
+          { t: "Declare the intermediary a designated WMD end-user under Article 4 because its name matches the second country’s report, and block all its transactions", p: 0 },
+        ],
+        intl: [
+          { t: "MFA handles the second country and treaty processes; BWC/1540 frame national controls; IHR only if a health event or exposure is established", p: 2 },
+          { t: "Customs shares the intermediary’s details informally with the second country’s border agency", p: 1 },
+          { t: "Make an IHR notification and circulate the intermediary’s details to every partner country", p: 0 },
+        ],
+        comms: [
+          { t: "One Government position: transaction under review, records preserved, onward transfer prevented, classification being verified, no exposure", p: 2 },
+          { t: "MOIT announces the review, while MOH separately advises laboratories to expect delays to deliveries", p: 1 },
+          { t: "Suspend all transit of reference materials through Viet Nam immediately and announce a suspected WMD diversion linked to the second country’s report", p: 0 },
+        ],
+      },
+    },
+  },
+};

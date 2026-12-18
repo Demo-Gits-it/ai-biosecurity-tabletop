@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordinator · AI–Biosecurity Governance Tabletop Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="coord">
+<main>
+  <h1>Coordinator</h1>
+  <p class="fine top-link"><a href="index.html">← Back to the exercise</a></p>
+
+  <p id="no-db" class="panel warn" hidden>The site isn’t connected to Supabase yet. Fill in <code>config.js</code> (see README).</p>
+
+  <!-- Sign in -->
+  <form id="login" class="panel narrow" hidden novalidate>
+    <h2>Sign in</h2>
+    <label for="c-email">Email</label>
+    <input id="c-email" type="email" autocomplete="username" required>
+    <label for="c-pass">Password</label>
+    <input id="c-pass" type="password" autocomplete="current-password" required>
+    <p id="login-error" role="alert"></p>
+    <button class="primary" type="submit">Sign in</button>
+  </form>
+
+  <!-- Dashboard -->
+  <section id="dash" hidden>
+    <p class="who-line">Signed in as <strong id="me"></strong> · <button id="logout" type="button" class="linkish">Sign out</button></p>
+
+    <section class="panel">
+      <h3>Sessions</h3>
+      <button id="new-session" type="button" class="primary">Create a new session</button>
+      <p id="dash-error" role="alert"></p>
+      <table class="data">
+        <thead><tr><th scope="col">Code</th><th scope="col">Created</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+        <tbody id="sessions"></tbody>
+      </table>
+      <div class="downloads">
+        <span>Solo play data:</span>
+        <button type="button" class="secondary" id="dl-solo-players">Solo players (CSV)</button>
+        <button type="button" class="secondary" id="dl-solo-answers">Solo answers (CSV)</button>
+      </div>
+    </section>
+
+    <!-- One session -->
+    <section id="sess" class="panel" hidden>
+      <p class="fine">Share this code with participants. They choose “Join a session” on the exercise page.</p>
+      <p class="code-big" id="s-code"></p>
+      <p>Status: <strong id="s-status"></strong> · <span id="s-counts"></span></p>
+      <p id="s-error" role="alert"></p>
+
+      <button id="open4" type="button" class="primary" hidden>Open Case 4 (international case)</button>
+
+      <h3>Participants</h3>
+      <table class="data">
+        <thead><tr><th scope="col">Name</th><th scope="col">Country</th><th scope="col">Cases saved</th><th scope="col">Finished 1–3</th></tr></thead>
+        <tbody id="people"></tbody>
+      </table>
+
+      <div id="vote-area" hidden>
+        <h3>Case 4 voting</h3>
+        <p class="fine" id="case4-note"></p>
+        <div id="tallies" class="concepts"></div>
+        <button id="close-round" type="button" class="primary">Close voting round</button>
+        <p class="fine">Closing a round decides every criterion that has a clear winner. Tied criteria go to a revote between the tied options. Criteria with no votes stay open.</p>
+        <p id="session-score" class="band"></p>
+      </div>
+
+      <div class="downloads">
+        <span>This session’s data:</span>
+        <button type="button" class="secondary" id="dl-people">Participants (CSV)</button>
+        <button type="button" class="secondary" id="dl-answers">Answers, Cases 1–3 (CSV)</button>
+        <button type="button" class="secondary" id="dl-votes">Case 4 votes and reasons (CSV)</button>
+        <button type="button" class="secondary" id="dl-results">Case 4 session results (CSV)</button>
+      </div>
+    </section>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="cases.js"></script>
+<script src="case2.js"></script>
+<script src="case3.js"></script>
+<script src="case4.js"></script>
+<script src="coordinator.js"></script>
+</body>
+</html>

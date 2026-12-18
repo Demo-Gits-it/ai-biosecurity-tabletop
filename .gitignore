@@ -1,0 +1,5 @@
+# Local Claude Code / editor settings
+.claude/
+.vscode/
+# Exported participant data — contains names and emails; never commit
+*.csv
