@@ -115,7 +115,7 @@ const CASES = {
     brief: "The signal is an unverified analytics alert. The state health service will reconcile records and validate the case definition through the established surveillance system, coordinating with federal health authorities under the General Health Law and applicable surveillance standard. CIBIOGEM is not engaged because no GMO activity is involved. The tool’s output and limitations will be documented, patient data access restricted, and any public communication will distinguish a signal under review from a confirmed event.",
   },
 
-  "Viet Nam": {
+  "Vietnam": {
     code: "1D", title: "The sample-record mismatch",
     scenario: "A provincial public-health laboratory receives a routine respiratory specimen for diagnostic testing. Before processing begins, a laboratory worker notices that the paper submission form and the AI-assisted laboratory information system assign different risk classifications to the same specimen. The system’s latest update has also changed the way it displays one category label. The specimen remains secured, no exposure has occurred, and there is no indication of an unusual disease event. The laboratory manager asks whether the new national AI Law means the Ministry of Science and Technology should take over the incident.",
     know: [
@@ -270,7 +270,7 @@ const OPTIONS = {
     ],
   },
 
-  "Viet Nam": {
+  "Vietnam": {
     lead: [
       { t: "The laboratory manager and biosafety officer under Decree 103/2016, within the Ministry of Health/provincial health chain", p: 2 },
       { t: "The provincial health department", p: 1 },

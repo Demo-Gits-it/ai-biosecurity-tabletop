@@ -249,7 +249,7 @@ CASE2.countries.Mexico = {
   },
 };
 
-CASE2.countries["Viet Nam"] = {
+CASE2.countries["Vietnam"] = {
   code: "2D", title: "The Reassigned Province",
   scenario: "LANTERN is used by a provincial public-health service and a veterinary surveillance unit to support routine early-warning analysis. After the update, the system links human-health notifications with animal-health observations and displays a single high-priority event. The local health department believes the human records may have been duplicated during a data migration. The veterinary office says some animal observations were submitted under an earlier administrative code and may have been mapped to the wrong current locality. The provincial People’s Committee asks the Department of Health for an immediate risk assessment. The Department of Agriculture and Environment says it must first validate the veterinary reports. The platform provider says the AI system has completed its own internal review and should remain active. The Ministry of Science and Technology is asked whether the AI Law requires a national suspension. The Ministry of Public Security is separately asked to investigate possible overseas access to personal data. Each ministry receives a different fragment of the story, and no single inter-ministerial situation report exists.",
   know: [

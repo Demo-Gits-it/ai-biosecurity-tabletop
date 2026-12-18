@@ -1,6 +1,6 @@
 # AI–Biosecurity Governance Tabletop Exercise
 
-A browser-based training exercise on AI and biosecurity governance. Players take one of four country scenarios (India, Kenya, Mexico or Viet Nam), work through three cases, then decide a shared international case together by vote.
+A browser-based training exercise on AI and biosecurity governance. Players take one of four country scenarios (India, Kenya, Mexico or Vietnam), work through three cases, then decide a shared international case together by vote.
 
 - **Play**: <https://demo-gits-it.github.io/ai-biosecurity-tabletop/>
 - **Coordinator page**: <https://demo-gits-it.github.io/ai-biosecurity-tabletop/coordinator.html>

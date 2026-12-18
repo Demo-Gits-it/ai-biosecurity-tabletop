@@ -112,7 +112,7 @@ begin
   if not coalesce(p_consent, false) then raise exception 'Consent is required'; end if;
   if coalesce(btrim(p_name), '') = ''
      or p_email !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'
-     or p_country not in ('India', 'Kenya', 'Mexico', 'Viet Nam') then
+     or p_country not in ('India', 'Kenya', 'Mexico', 'Vietnam') then
     raise exception 'Invalid details';
   end if;
   select id into s_id from sessions where code = upper(btrim(p_code)) and status = 'open';
