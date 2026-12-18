@@ -106,7 +106,6 @@ function makeTile(c, list, { withHint = false, withReason = false, note = "" } =
   if (withHint) {
     const hint = el("div", { className: "hint", hidden: true, id: "hint-" + c.id }, [
       el("p", { textContent: c.hint }),
-      el("p", { className: "hint-note", textContent: "Using a hint caps this item at 1 point." }),
     ]);
     const bulb = el("button", { type: "button", className: "bulb icon-btn", title: "Hint", innerHTML: BULB });
     bulb.setAttribute("aria-label", "Hint for " + c.title);
@@ -194,6 +193,7 @@ function loadCase(i) {
   const voting = isCase4() && inSession();
   $("decision-title").textContent = voting ? "Your vote" : "Your decision";
   $("vote-intro").hidden = !isCase4();
+  $("hint-warning").hidden = isCase4(); // Case 4 has no hints
   $("vote-intro").textContent = voting
     ? "Discuss with the room, then choose an option for each criterion and explain why. The session’s answer is the option with the most votes; a tie means a revote between the tied options."
     : "Choose an option for each criterion and explain why. Your reasons are saved with your answers.";

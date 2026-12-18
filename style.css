@@ -155,7 +155,8 @@ label.consent { margin-top: 20px; font-size: 14px; line-height: 21px; color: var
 .tile-note { font-size: 14px; color: var(--t2); }
 .bulb[aria-expanded="true"], .bulb:hover:not(:disabled) { color: var(--amber); background: var(--amber-tint); }
 .hint { padding: 12px; border-radius: 10px; background: var(--amber-tint); color: var(--amber-ink); font-size: 14px; }
-.hint .hint-note { margin-top: 6px; font-size: 13px; opacity: .85; }
+.hint-warning { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--amber); }
+.hint-warning svg { flex: none; }
 .chosen { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; padding: 10px 6px 10px 12px; border-radius: 10px; background: var(--accent-tint); font-size: 14px; }
 .x:hover:not(:disabled) { color: var(--red); background: var(--red-tint); }
 .reason-wrap label { margin: 0 0 6px; font-size: 13px; }
