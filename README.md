@@ -35,7 +35,7 @@ A row of numbered steps at the top of every case shows where the player is (Case
 
 ## Design
 
-The look is called **Field guide**: a light, cool grey background, white panels, one teal accent colour (`#0f766e`) and the Figtree font from Google Fonts. All colours are set at the top of `style.css`, so changing `--accent` there changes the accent everywhere. The previous design is saved as `v1.0` (see below).
+The look is called **Field guide**: a light, cool grey background, white panels, one teal accent colour (`#0f766e`) and the Figtree font from Google Fonts. All colours are set at the top of `style.css`, so changing `--accent` there changes the accent everywhere. The previous design is saved as `v0.1.0` (see below).
 
 ## Running a seminar or webinar
 
@@ -57,8 +57,11 @@ Every working version of the site is saved on GitHub with a version name (a *tag
 
 | Version | What it is |
 |---|---|
-| `v1.0` | First working version: Cases 1–3, Case 4 placeholder with voting, Supabase connected, original design |
-| `v2.0` | New "Field guide" design: progress steps, score ring, score bars, restyled pop-up and coordinator page. Same features and data as v1.0 |
+| `v0.1.0` | First working version: Cases 1–3, Case 4 placeholder with voting, Supabase connected, original design |
+| `v0.2.0` | New "Field guide" design: progress steps, score ring, score bars, restyled pop-up and coordinator page. Same features and data as v0.1.0 |
+| `v0.2.1` | Players' reasons hidden from the coordinator's live view (still in the CSV); "Viet Nam" changed to "Vietnam" across the site and database; hint warning added under "Your decision"; warning reads "Using a hint caps that decision at 1 point", with a round icon |
+
+The project is still in development, so versions start at 0. Version 1.0.0 will be the first final build. The last number goes up for small fixes (v0.2.1, v0.2.2), the middle number for bigger changes such as a new design or the real Case 4 (v0.3.0).
 
 ### Download an old version
 
@@ -66,14 +69,14 @@ Open **Releases**, pick the version, and click **Source code (zip)**. This only 
 
 ### Put an old version back on the live site
 
-Run these in PowerShell inside the project folder. Replace `v1.0` with the version you want.
+Run these in PowerShell inside the project folder. Replace `v0.1.0` with the version you want.
 
 ```powershell
-git checkout v1.0 -- .
+git checkout v0.1.0 -- .
 ```
 
 ```powershell
-git commit -m "Go back to v1.0"
+git commit -m "Go back to v0.1.0"
 ```
 
 ```powershell
@@ -87,11 +90,11 @@ GitHub Pages updates the live site within a minute or two. This adds a new step 
 When the site is in a state you want to keep:
 
 ```powershell
-git tag -a v1.1 -m "Short description of this version"
+git tag -a v0.2.2 -m "Short description of this version"
 ```
 
 ```powershell
-git push origin v1.1
+git push origin v0.2.2
 ```
 
 Then add a row to the table above.
