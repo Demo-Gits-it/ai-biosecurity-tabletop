@@ -111,7 +111,6 @@ function render() {
   if (session.status === "open") return;
 
   $("case4-note").textContent = CASE4.placeholder ? "Case 4 is using placeholder content until the international case document is added." : "";
-  const name = Object.fromEntries(people.map(p => [p.id, p.name]));
   const byId = Object.fromEntries(items.map(i => [i.criterion, i]));
   $("tallies").replaceChildren(...CASE4.criteria.map(c => {
     const it = byId[c.id];
@@ -122,15 +121,11 @@ function render() {
     const head = it.final_answer != null
       ? `Decided: ${it.final_answer} (${it.final_points} / 2)`
       : `Round ${it.round}${it.options ? " (revote)" : ""}: ${rv.length} of ${people.length} voted`;
-    const shownVotes = it.final_answer != null ? votes.filter(v => v.criterion === c.id) : rv;
     return el("div", { className: "concept" + (it.final_answer != null ? " decided" : "") }, [
       el("h4", { textContent: c.title }),
       el("p", { className: "tile-note", textContent: head }),
+      // Vote counts only: individual reasons stay out of the live view (they are in the Case 4 votes CSV).
       el("ul", { className: "tally" }, counts.map(([t, n]) => el("li", {}, [el("strong", { textContent: n + " " }), t]))),
-      el("details", {}, [
-        el("summary", { textContent: `Reasons (${shownVotes.length})` }),
-        el("ul", { className: "reasons" }, shownVotes.map(v => el("li", { textContent: `${name[v.participant_id] ?? "?"} (round ${v.round}): ${v.answer}. Reason: ${v.reason}` }))),
-      ]),
     ]);
   }));
 

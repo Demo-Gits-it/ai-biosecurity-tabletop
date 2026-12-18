@@ -44,7 +44,7 @@ The look is called **Field guide**: a light, cool grey background, white panels,
 3. Players open the site, click **Start**, choose **Join a session**, and enter the code, their name, email and country.
 4. Watch progress on the coordinator page. Players who finish Cases 1–3 wait in a waiting room.
 5. When the room is ready, click **Open Case 4**. Anyone still on Cases 1–3 joins Case 4 when they finish.
-6. Players discuss and vote, with a reason for each choice. Tallies appear live on your page.
+6. Players discuss and vote, with a reason for each choice. Your page shows only the live vote counts for each option, so it stays readable with a large room. The written reasons are not shown on screen; download them afterwards with **Case 4 votes and reasons (CSV)**.
 7. Click **Close voting round**. Areas with a clear winner are decided; ties go to a revote between the tied options. Close again until everything is decided.
 8. Players then see the session's answers, the score against the model answer, and their summary.
 9. Download the data (CSV buttons on the coordinator page). Exported files contain names and emails, so store them securely and never upload them to GitHub.

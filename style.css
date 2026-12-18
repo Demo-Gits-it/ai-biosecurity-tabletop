@@ -234,7 +234,6 @@ table.data button { height: 32px; padding: 0 12px; font-size: 14px; }
 .downloads button { height: 36px; padding: 0 14px; font-size: 14px; }
 ul.tally { list-style: none; padding: 0; margin: 0; font-size: 14px; display: grid; gap: 0; }
 ul.tally li { padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--t1); }
-ul.reasons { font-size: 13px; padding-left: 18px; color: var(--t2); }
 #open4, #close-round { margin: 12px 0; }
 #session-score { margin-top: 16px; }
 
