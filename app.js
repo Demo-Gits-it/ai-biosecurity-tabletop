@@ -7,13 +7,35 @@ const CASE4_IDX = MODULE.length;
 const TOTAL_CASES = MODULE.length + 1;
 const POLL_MS = 3000;
 
-const BULB = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+const BULB = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+
+const X_ICON = '<svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg>';
+// Short labels for the progress steps, in play order.
+const STEP_NAMES = ["Four scenarios", "LANTERN", "Meridian", "International"];
+const RING = 2 * Math.PI * 86; // circumference of the score ring (r = 86 in index.html)
 
 const el = (tag, props = {}, kids = []) => {
   const n = Object.assign(document.createElement(tag), props);
   n.append(...kids);
   return n;
 };
+// A horizontal bar showing a fraction (0–1); cls "p1" draws it amber.
+const meter = (frac, cls = "") => {
+  const bar = el("i", { className: cls });
+  bar.style.width = Math.round(frac * 100) + "%";
+  const m = el("span", { className: "meter" }, [bar]);
+  m.setAttribute("aria-hidden", "true");
+  return m;
+};
+
+function renderSteps(active) {
+  $("steps").replaceChildren(...STEP_NAMES.map((name, i) => {
+    const li = el("li", { className: i < active ? "done" : i === active ? "now" : "" }, [
+      el("span", { className: "n", textContent: i + 1 }), el("span", { className: "step-name", textContent: name })]);
+    if (i === active) li.setAttribute("aria-current", "step");
+    return li;
+  }));
+}
 const fill = (id, items) => $(id).replaceChildren(...items.map(t => el("li", { textContent: t })));
 
 // Shuffled so the order doesn't reveal which item is the right one.
@@ -60,13 +82,13 @@ function makeTile(c, list, { withHint = false, withReason = false, note = "" } =
   if (note) tile.append(el("p", { className: "tile-note", textContent: note }));
 
   const select = el("select", { id: "sel-" + c.id }, [
-    el("option", { value: "", textContent: "Select an answer…", selected: true, disabled: true }),
+    el("option", { value: "", textContent: "Select an answer", selected: true, disabled: true }),
     ...list.map((o, i) => el("option", { value: i, textContent: o.t })),
   ]);
   select.setAttribute("aria-label", c.title);
 
   const text = el("span");
-  const x = el("button", { type: "button", className: "x", textContent: "×" });
+  const x = el("button", { type: "button", className: "x icon-btn", innerHTML: X_ICON });
   x.setAttribute("aria-label", "Remove answer for " + c.title);
   const chosen = el("div", { className: "chosen", hidden: true }, [text, x]);
   tile.append(select, chosen);
@@ -86,7 +108,7 @@ function makeTile(c, list, { withHint = false, withReason = false, note = "" } =
       el("p", { textContent: c.hint }),
       el("p", { className: "hint-note", textContent: "Using a hint caps this item at 1 point." }),
     ]);
-    const bulb = el("button", { type: "button", className: "bulb", title: "Hint", innerHTML: BULB });
+    const bulb = el("button", { type: "button", className: "bulb icon-btn", title: "Hint", innerHTML: BULB });
     bulb.setAttribute("aria-label", "Hint for " + c.title);
     bulb.setAttribute("aria-controls", hint.id);
     bulb.setAttribute("aria-expanded", "false");
@@ -102,14 +124,14 @@ function makeTile(c, list, { withHint = false, withReason = false, note = "" } =
   select.onchange = () => {
     answers[c.id] = list[select.value];
     text.textContent = answers[c.id].t;
-    chosen.hidden = false; select.hidden = true;
+    chosen.hidden = false; select.hidden = true; tile.classList.add("answered");
     $("submit-msg").textContent = "";
     if (reasonWrap) { reasonWrap.hidden = false; reasonWrap.querySelector("textarea").focus(); }
   };
   x.onclick = () => {
     delete answers[c.id];
     select.selectedIndex = 0;
-    chosen.hidden = true; select.hidden = false;
+    chosen.hidden = true; select.hidden = false; tile.classList.remove("answered");
     if (reasonWrap) reasonWrap.hidden = true;
     select.focus();
   };
@@ -136,7 +158,7 @@ function showInjects(list) {
   let shown = 1;
   const render = () => {
     $("injects").replaceChildren(...list.slice(0, shown).map(j =>
-      el("li", {}, [el("strong", { textContent: j.time + " " }), j.info, el("span", { className: "tests", textContent: "Tests: " + j.tests })])));
+      el("li", {}, [el("span", { className: "t", textContent: j.time }), el("div", {}, [j.info, el("span", { className: "tests", textContent: "Tests: " + j.tests })])])));
     $("next-inject").hidden = shown >= list.length;
     $("next-inject").textContent = `Reveal ${list[shown]?.time ?? ""} inject`;
   };
@@ -156,9 +178,9 @@ function loadCase(i) {
   ][i] ?? `Case ${i + 1}, ${player.name}`;
   $("case-step").textContent = `Case ${i + 1} of ${TOTAL_CASES} · ${c.name}`;
   $("placeholder-note").hidden = !(isCase4() && CASE4.placeholder);
-  $("case-id").textContent = isCase4()
-    ? `CASE 4 · INTERNATIONAL — ${d.title}`
-    : `CASE ${d.code} · ${player.country.toUpperCase()} — ${d.title}`;
+  $("case-title").textContent = d.title;
+  $("case-id").textContent = isCase4() ? "Case 4 · International" : `Case ${d.code} · ${player.country}`;
+  renderSteps(i);
   $("story-panel").hidden = !c.story;
   if (c.story) $("story").replaceChildren(...c.story.split("\n\n").map(t => el("p", { textContent: t })));
   $("scenario").textContent = d.scenario;
@@ -175,7 +197,7 @@ function loadCase(i) {
   $("vote-intro").textContent = voting
     ? "Discuss with the room, then choose an option for each criterion and explain why. The session’s answer is the option with the most votes; a tie means a revote between the tied options."
     : "Choose an option for each criterion and explain why. Your reasons are saved with your answers.";
-  $("score-label").textContent = voting ? "Session score" : "Your score";
+  $("score-label").textContent = (voting ? "Session score" : "Your score") + `, Case ${i + 1}`;
   $("score-panel").hidden = true;
   $("brief-panel").hidden = true;
   $("brief").textContent = d.brief;
@@ -212,10 +234,8 @@ function renderScore(list) {
       el("p", { className: "result-score", textContent: `${pts} / 2 · ${c.rubric[pts]}` }),
       ...notes.map(t => el("p", { textContent: t })),
     ]));
-    return el("tr", {}, [
-      el("th", { scope: "row", textContent: c.title }),
-      el("td", { textContent: pts }),
-      el("td", { textContent: c.rubric[pts] }),
+    return el("li", {}, [
+      el("span", { textContent: c.title }), meter(pts / 2, "p" + pts), el("span", { className: "pts", textContent: pts }),
     ]);
   });
 
@@ -224,6 +244,7 @@ function renderScore(list) {
   const bands = current().bands;
   $("score-rows").replaceChildren(...rows);
   $("score-total").textContent = total;
+  $("score-ring").setAttribute("stroke-dasharray", `${(total / 12) * RING} ${RING}`);
   $("score-band").textContent = bands.find(([min]) => total >= min)[1];
   $("score-scale").textContent = "Interpretation: " + bands
     .map(([min, label], i, a) => `${min}–${i ? a[i - 1][0] - 1 : 12} ${label.toLowerCase()}`).join("; ") +
@@ -299,6 +320,7 @@ async function sessionState() {
 async function enterWaitingRoom() {
   stopPolling();
   $("greeting").textContent = `Well done, ${player.name}: please wait for the room`;
+  renderSteps(CASE4_IDX);
   $("exercise").hidden = true;
   $("waiting").hidden = false;
   window.scrollTo(0, 0);
@@ -408,7 +430,7 @@ function showCase4Results(items, mine) {
 
 // Thresholds match the rubric bands scaled to the whole exercise (10/12, 7/12, 4/12).
 const SUMMARY_MESSAGES = [
-  [10 / 12, n => `Outstanding work, ${n}!`,
+  [10 / 12, n => `Outstanding work, ${n}`,
     "Your decisions were safe, lawful and proportionate. You kept AI output in its place as a signal, named the right authorities and documented your reasoning. That is the standard this exercise is looking for."],
   [7 / 12, n => `Solid work, ${n}`,
     "Your response was workable, with some material gaps. You got the fundamentals right; the areas below are where a sharper answer would have changed the outcome."],
@@ -423,11 +445,14 @@ function showSummary() {
   const total = scores.reduce((a, b) => a + b, 0), max = TOTAL_CASES * 12;
   const [, head, msg] = SUMMARY_MESSAGES.find(([min]) => total / max >= min);
   $("greeting").textContent = "Exercise complete";
+  renderSteps(TOTAL_CASES);
   $("summary-head").textContent = head(player.name);
   $("summary-msg").textContent = msg;
-  $("summary-rows").replaceChildren(...scores.map((s, i) => el("tr", {}, [
-    el("th", { scope: "row", textContent: `Case ${i + 1} · ${caseName(i)}${i === CASE4_IDX && inSession() ? " (session answer)" : ""}` }),
-    el("td", { textContent: `${s} / 12` }),
+  $("summary-rows").replaceChildren(...scores.map((s, i) => el("li", {}, [
+    el("p", { className: "row" }, [
+      el("span", { textContent: `Case ${i + 1} · ${caseName(i)}${i === CASE4_IDX && inSession() ? " (session answer)" : ""}` }),
+      el("span", { className: "score-fig", textContent: `${s} / 12` })]),
+    meter(s / 12, s >= 7 ? "" : "p1"),
   ])));
   $("summary-total").textContent = `${total} / ${max}`;
 

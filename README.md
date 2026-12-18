@@ -10,13 +10,14 @@ All scenarios are fictional composites. The exercise contains no pathogen engine
 ## Contents
 
 1. [How the exercise works](#how-the-exercise-works)
-2. [Running a seminar or webinar](#running-a-seminar-or-webinar)
-3. [Saved versions and going back](#saved-versions-and-going-back)
-4. [Project files](#project-files)
-5. [Setting up the database (Supabase)](#setting-up-the-database-supabase)
-6. [What is stored](#what-is-stored)
-7. [Changing the content](#changing-the-content)
-8. [Troubleshooting](#troubleshooting)
+2. [Design](#design)
+3. [Running a seminar or webinar](#running-a-seminar-or-webinar)
+4. [Saved versions and going back](#saved-versions-and-going-back)
+5. [Project files](#project-files)
+6. [Setting up the database (Supabase)](#setting-up-the-database-supabase)
+7. [What is stored](#what-is-stored)
+8. [Changing the content](#changing-the-content)
+9. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -29,6 +30,12 @@ All scenarios are fictional composites. The exercise contains no pathogen engine
 | Scoring | Each area scores 0, 1 or 2 points (12 per case). The model decision brief is shown after the score |
 | Case 4 | The international case. In a session, players wait until the coordinator opens it, then vote. Each vote needs a written reason. A tie goes to a revote |
 | Summary | Total out of 48, a message based on the score, and the areas to revisit |
+
+A row of numbered steps at the top of every case shows where the player is (Case 1 to 4). After each case, a ring shows the score out of 12 and a bar shows each decision area: green for 2 points, amber for 1, empty for 0.
+
+## Design
+
+The look is called **Field guide**: a light, cool grey background, white panels, one teal accent colour (`#0f766e`) and the Figtree font from Google Fonts. All colours are set at the top of `style.css`, so changing `--accent` there changes the accent everywhere. The previous design is saved as `v1.0` (see below).
 
 ## Running a seminar or webinar
 
@@ -51,6 +58,7 @@ Every working version of the site is saved on GitHub with a version name (a *tag
 | Version | What it is |
 |---|---|
 | `v1.0` | First working version: Cases 1–3, Case 4 placeholder with voting, Supabase connected, original design |
+| `v2.0` | New "Field guide" design: progress steps, score ring, score bars, restyled pop-up and coordinator page. Same features and data as v1.0 |
 
 ### Download an old version
 
@@ -95,7 +103,7 @@ Then add a row to the table above.
 | `index.html`, `app.js` | The player page |
 | `coordinator.html`, `coordinator.js` | The coordinator page: sessions, progress, Case 4 vote, data downloads |
 | `cases.js`, `case2.js`, `case3.js`, `case4.js` | Case content. Case 4 is a placeholder until the international case is added |
-| `style.css` | The design |
+| `style.css` | The design for both pages (colours, fonts, layout) |
 | `db.js` | Database connection and CSV export helpers |
 | `config.js` | Supabase project URL and public key |
 | `supabase/schema.sql` | Database tables and security rules |
