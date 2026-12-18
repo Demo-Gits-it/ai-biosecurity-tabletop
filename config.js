@@ -4,5 +4,5 @@
 // the row-level security rules in supabase/schema.sql are what protect the data.
 // Never put the service_role / secret key here.
 // Leave both empty to run without a database (solo play only, nothing saved).
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://tugdpqaiftdjpkjtlqbt.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_8VPG0zyBUZGy2XguQjc-8g_WmTxxFeL";
