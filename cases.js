@@ -43,8 +43,9 @@ const CASES = {
       { name: "Foreign Trade (Development and Regulation) Act 1992 and applicable rules", core: true },
       { name: "DGFT as licensing authority for Category 2; IMWG inter-ministerial scrutiny", core: true },
       { name: "Environment (Protection) Act 1986; Rules 1989; relevant DBT/RCGM/IBSC framework", core: true },
-      { name: "WTO/UN non-proliferation and UNSCR 1540 context; BWC obligations", core: true },
-      { name: "India AI Governance Guidelines 2026", core: false },
+      { name: "MoHFW/ICMR screening (SCRP or HMSC) and the Biological Diversity Act 2002", core: true },
+      { name: "Australia Group (India a member since 2018), UNSCR 1540 and BWC obligations", core: true },
+      { name: "India AI Governance Guidelines (MeitY, 5 Nov 2025)", core: false },
       { name: "Digital Personal Data Protection Act 2023", core: false },
       { name: "Chemical Weapons Convention / National Authority CWC", core: false },
       { name: "Generic cybersecurity policy", core: false },
@@ -59,29 +60,29 @@ const CASES = {
       "The alert is algorithm-generated and not yet epidemiologically validated.",
       "There is a plausible data-quality explanation; there is no confirmed outbreak or laboratory signal.",
       "The system contains identifiable health data and the vendor is an external service provider.",
-      "The Kenya CDC Order 2026 assigns the Centre public-health surveillance, data analysis, biosecurity/biosurveillance and laboratory-network functions; the Order also leaves certain functions, including health informatics, with the Ministry of Health.",
+      "The Kenya National Public Health Institute (KNPHI), established under Legal Notice No. 14 of 2022 and formally launched in 2025, provides a national platform for disease surveillance, public-health research, policy coordination and emergency response. The precise operational ownership of the health-informatics platform and authoritative data record must be verified from current Ministry of Health and KNPHI arrangements.",
       "The scenario does not involve a genetically modified organism, export of a controlled item, or a confirmed laboratory biosecurity incident.",
     ],
     questions: [
       "Who validates the signal and coordinates national/county surveillance?",
       "What is the threshold for escalating to a formal public-health event or IHR assessment?",
-      "How should the Ministry of Health and Kenya CDC coordinate given the functional split in the 2026 Order?",
+      "How should the Ministry of Health, KNPHI and county authorities coordinate platform ownership, surveillance validation and the authoritative national record?",
       "What controls are needed for access to patient-level data and the external vendor?",
       "What public statement is proportionate before the signal is validated?",
     ],
     frameworks: [
-      { name: "Kenya Centre for Disease Control and Prevention Order 2026", core: true },
+      { name: "KNPHI, established under Legal Notice No. 14 of 2022; proposed Kenya CDC Order 2026 (draft only)", core: true },
       { name: "Public Health Act (Cap. 242) and applicable surveillance rules / reporting procedures", core: true },
-      { name: "International Health Regulations (2005) and Kenya’s National IHR Authority arrangements", core: true },
+      { name: "International Health Regulations (2005) and Kenya’s National IHR Focal Point arrangements", core: true },
       { name: "Data Protection Act 2019 and applicable regulations", core: true },
       { name: "Kenya National AI Strategy 2025–2030", core: true },
-      { name: "Kenya CDC–Ministry of Health–county surveillance and laboratory referral arrangements", core: true },
+      { name: "KNPHI–Ministry of Health–county surveillance and laboratory referral arrangements", core: true },
       { name: "Biosafety Act 2009 and NBA regulations", core: false },
       { name: "Strategic trade-control development/consultations", core: false },
       { name: "Cybersecurity Strategy 2022–2027", core: false },
       { name: "BWC treaty framework", core: false },
     ],
-    brief: "The alert is being treated as an unverified surveillance signal, not a confirmed outbreak. The county team will reconcile source records and case definitions; Kenya CDC and the Ministry of Health will confirm the operational lead for analytics and surveillance data; laboratory referral will follow established criteria; patient data access will be restricted and reviewed under the Data Protection Act; and any IHR escalation will be based on verified facts.",
+    brief: "The alert is being treated as an unverified surveillance signal, not a confirmed outbreak. The county team will reconcile source records and case definitions; KNPHI and the Ministry of Health will confirm the operational lead for analytics and surveillance data; laboratory referral will follow established criteria; patient data access will be restricted and reviewed under the Data Protection Act; and any IHR escalation will be based on verified facts.",
   },
 
   Mexico: {
@@ -105,7 +106,7 @@ const CASES = {
       { name: "NOM-017-SSA2-2012, for epidemiological surveillance, and current implementing procedures", core: true },
       { name: "National Epidemiological Surveillance System (SINAVE) and relevant surveillance committees / channels", core: true },
       { name: "Applicable federal/state public-sector personal-data protection law and health-data rules", core: true },
-      { name: "Applicable AI governance guidance / 2026 federal AI principles", core: true },
+      { name: "Applicable AI governance guidance / 2026 federal AI principles, if adopted by the institution", core: true },
       { name: "Federal/state health authority coordination", core: true },
       { name: "LBOGM and CIBIOGEM", core: false },
       { name: "Strategic export-control agreements for dual-use software/technology", core: false },
@@ -121,7 +122,7 @@ const CASES = {
     know: [
       "The mismatch is detected before processing and there has been no exposure or release.",
       "The specimen is a routine clinical sample; the actual classification must be confirmed from authoritative clinical and laboratory information.",
-      "Decree 103/2016/ND-CP regulates biosafety in laboratories. The Law on AI 134/2025/QH15 is in force from 1 March 2026 and provides a national AI governance framework.",
+      "The Law on Disease Prevention 114/2025/QH15 and Decree 165/2026/ND-CP form the current disease-prevention and laboratory-biosafety framework as at 18 December 2026. Decree 165 repealed Decree 103/2016/ND-CP from 1 July 2026, while specified conditions and procedures from Decree 103 continue under transitional provisions through 30 June 2027. The Law on AI 134/2025/QH15 has been in force since 1 March 2026.",
       "No export, transit, re-export or strategic-trade transaction is taking place.",
     ],
     questions: [
@@ -132,29 +133,33 @@ const CASES = {
       "Does Decree 259/2025 on strategic trade control apply to this domestic incident?",
     ],
     frameworks: [
-      { name: "Decree 103/2016/ND-CP on biosafety in laboratories", core: true },
-      { name: "Law on Prevention and Control of Infectious Diseases 2007, as currently amended/consolidated", core: true },
+      { name: "Decree 165/2026/ND-CP on laboratory biosafety; selected Decree 103 provisions transitional to 30 June 2027", core: true },
+      { name: "Law on Disease Prevention 114/2025/QH15, effective 1 July 2026", core: true },
+      { name: "Circular 33/2026/TT-BYT (micro-organism risk groups and laboratory biosafety levels)", core: true },
       { name: "Law on AI 134/2025/QH15, effective 1 March 2026", core: true },
       { name: "Ministry of Health laboratory rules, facility SOPs and biosafety officer / facility management chain", core: true },
       { name: "Applicable personal-data and health-data protection requirements", core: true },
-      { name: "Decree 259/2025/ND-CP on strategic trade control", core: false },
+      { name: "Decree 259/2025/ND-CP on strategic trade control", core: true },
       { name: "National AI Strategy 2021", core: false },
       { name: "International Health Regulations (2005)", core: false },
       { name: "GMO-specific biosafety provisions", core: false },
     ],
-    brief: "The specimen will not be processed until the record discrepancy and classification are verified under the laboratory’s approved biosafety procedures and Decree 103/2016/ND-CP. The Ministry of Health/provincial health chain retains responsibility for laboratory safety and any disease notification. The AI system owner will provide change and validation records; the AI Law informs accountability and oversight of the software but does not replace the laboratory safety chain. Decree 259/2025 is not engaged because no strategic-trade transaction is occurring.",
+    brief: "The specimen will not be processed until the record discrepancy and classification are verified under the laboratory’s approved biosafety procedures, Law 114/2025/QH15 and Decree 165/2026/ND-CP. Any transitional Decree 103 requirement must be identified specifically. The Ministry of Health/provincial health chain retains responsibility for laboratory safety and any disease notification. The AI system owner will provide change and validation records; the AI Law informs accountability and oversight of the software but does not replace the laboratory safety chain. Decree 259/2025 is not engaged because no strategic-trade transaction is occurring.",
   },
 };
 
 // ---- Scoring ----
 // Rubric descriptors per criterion, indexed by points (0, 1, 2).
+// Aligned with the facilitator guide's Case 1 rubric (section 8). "bounds" has no
+// direct counterpart there (the guide's sixth criterion, T+20 reassessment, is not
+// played on the site), so it keeps its own descriptors.
 const RUBRIC = {
-  lead:   ["Wrong / not identified", "Identified after prompting", "Correctly identified with statutory basis"],
+  lead:   ["Wrong lead or no legal trigger", "Names the lead but conflates supporting roles, or only after prompting", "Identifies one primary decision-maker and explains the statutory/procedural trigger"],
   bounds: ["Conflates unrelated regimes", "Recognises one boundary", "Separates all relevant and non-relevant frameworks accurately"],
-  action: ["No safe interim action", "Action vague or disproportionate", "Proportionate pause/verification and evidence preservation"],
-  coord:  ["No route or indiscriminate escalation", "Partial route", "Clear hand-offs, thresholds and responsible actors"],
-  ai:     ["Treats AI output as fact or ignores it", "Acknowledges uncertainty", "Human validation, audit trail, change/vendor accountability"],
-  docs:   ["No record / premature public claim", "Partial documentation", "Written decision, rationale, assigned actions and measured communication"],
+  action: ["Allows irreversible action on unverified information or orders blanket shutdown", "Identifies a pause but unclear scope or review point", "Pauses only the immediate risky action and preserves lawful routine work"],
+  coord:  ["Refers indiscriminately or misses a clear trigger", "Some referrals are relevant but triggers unclear", "Secondary referral is conditional on a stated legal/factual trigger"],
+  ai:     ["Treats AI output as authority or ignores system implications", "Notes an AI issue but cannot explain its decision relevance", "Recognises the relevant AI/digital issue and its limit"],
+  docs:   ["No record or premature public claim", "Partial record or vague internal message", "Written decision, source/legal basis, owner, deadline, reassessment time and measured communication"],
 };
 
 const BANDS = [
@@ -175,9 +180,9 @@ const OPTIONS = {
       { t: "The National Authority CWC, as a member agency of the IMWG with non-proliferation expertise", p: 0 },
     ],
     bounds: [
-      { t: "SCOMET list and FT(D&R) Act decide the export; IBSC approval is context only; AI guidelines, DPDP and CWC do not confer the power", p: 2 },
+      { t: "The 2025 SCOMET list and FT(D&R) Act decide the export; IBSC, ICMR and biodiversity routes are separate; AI guidelines, DPDP and CWC confer no power", p: 2 },
       { t: "SCOMET controls the physical material, and the software is controlled too because it is AI-enabled", p: 1 },
-      { t: "The IBSC approval and the India AI Governance Guidelines 2026 together authorise the transfer", p: 0 },
+      { t: "The IBSC approval and MeitY’s India AI Governance Guidelines together authorise the transfer", p: 0 },
     ],
     action: [
       { t: "Place the shipment on administrative hold as a precautionary pause; keep the file and request full end-user/end-use details", p: 2 },
@@ -204,10 +209,10 @@ const OPTIONS = {
 
   Kenya: {
     lead: [
-      { t: "Kenya CDC under the 2026 Order, with the county team validating source data and the Ministry of Health on informatics", p: 2 },
+      { t: "The county health team validates its source records, with KNPHI and the Ministry of Health supporting the national route", p: 2 },
       { t: "The Ministry of Health, as the overall national health authority", p: 1 },
       { t: "The National Biosafety Authority, because the alert describes a possible biological threat", p: 0 },
-      { t: "The dashboard vendor, because it owns and operates the analytics that produced the alert", p: 0 },
+      { t: "Kenya CDC, using the surveillance powers in the Kenya CDC Order 2026", p: 0 },
     ],
     bounds: [
       { t: "Surveillance, IHR and Data Protection Act pathways apply; the Biosafety Act (GMOs), trade controls and cyber strategy are not triggered", p: 2 },
@@ -220,8 +225,8 @@ const OPTIONS = {
       { t: "Announce an outbreak now, as the county official requests, and correct it later if needed", p: 0 },
     ],
     coord: [
-      { t: "Refer the validated signal via the national surveillance route; escalate through the National IHR Authority only if verified facts meet the threshold", p: 2 },
-      { t: "Report the alert to Kenya CDC and wait for instructions", p: 1 },
+      { t: "Refer the validated signal via the national surveillance route; escalate through the National IHR Focal Point only if verified facts meet the threshold", p: 2 },
+      { t: "Report the alert to KNPHI and wait for instructions", p: 1 },
       { t: "Notify WHO under the IHR immediately, before the county data are validated", p: 0 },
     ],
     ai: [
@@ -272,14 +277,14 @@ const OPTIONS = {
 
   "Vietnam": {
     lead: [
-      { t: "The laboratory manager and biosafety officer under Decree 103/2016, within the Ministry of Health/provincial health chain", p: 2 },
+      { t: "The laboratory manager and biosafety officer under Law 114/2025 and Decree 165/2026, within the Ministry of Health/provincial health chain", p: 2 },
       { t: "The provincial health department", p: 1 },
       { t: "The Ministry of Science and Technology, under the Law on AI 134/2025/QH15", p: 0 },
       { t: "The AI system vendor, because its update caused the mismatch", p: 0 },
     ],
     bounds: [
-      { t: "Decree 103 governs lab biosafety; the AI Law covers the software’s accountability; Decree 259 and GMO rules are not triggered", p: 2 },
-      { t: "Decree 103 applies, and the AI Law transfers incident oversight to the Ministry of Science and Technology", p: 1 },
+      { t: "Law 114 and Decree 165 govern lab biosafety; the AI Law covers the software’s accountability; Decree 259 and GMO rules are not triggered", p: 2 },
+      { t: "Decree 103/2016 is still the general lab-biosafety rule; the AI Law and Decree 259 do not take over the incident", p: 1 },
       { t: "Decree 259/2025 on strategic trade control governs the incident", p: 0 },
     ],
     action: [

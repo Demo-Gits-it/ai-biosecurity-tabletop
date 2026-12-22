@@ -1,5 +1,5 @@
-// Case 2 · The LANTERN Signal. Content from the Case 2 facilitator document.
-// Case 2 has its own rubric (six criteria, different from Case 1).
+// Case 2 · The LANTERN Signal. Content from the Module 1 facilitator guide and participant handbook (final, 22 Dec 2026).
+// Case 2 has its own rubric (six criteria, different from Case 1): guide section 8, verbatim descriptors.
 // options: p = points (0/1/2) under that criterion's rubric; exactly one 2 per criterion.
 
 const CASE2 = {
@@ -7,31 +7,31 @@ const CASE2 = {
   story: "LANTERN is a fictional regional One Health intelligence platform used by public agencies and publicly funded research networks in several countries. It combines routine human-health notifications, animal-health observations, laboratory metadata and selected environmental indicators. It does not diagnose patients, process specimens or issue legal orders. It generates alerts and resource-planning recommendations for human review.\n\nAt 06:00 on a Monday, the platform vendor deploys a routine model and data-integration update. Within hours, LANTERN links several unrelated human-health and animal-health records into what it labels a single cross-sector event. The records appear to come from different facilities and reporting periods. A later review suggests that old facility identifiers may have been reused, timestamps may have been converted inconsistently, and some records may have been duplicated during migration.\n\nThe platform also recommends that diagnostic supplies be redirected to a regional hub and that certain routine laboratory referrals be prioritised. These are recommendations, not completed movements. Separately, a vendor support account appears in access logs outside the normal support window. The vendor says this may relate to a subcontractor’s maintenance activity, but the access trail is incomplete. A screenshot of the alert has reached a journalist, who asks whether governments are concealing a cross-border biological event.\n\nThe vendor plans to retire the previous model version in 36 hours and asks each national client to accept the update or sign a service-continuity waiver. A regional funder also wants a coordinated status report before renewing support. Turning off the entire platform could disrupt routine surveillance. Leaving all automated recommendations active could spread an unverified signal into public decisions, resource allocation and official communications.",
 
   criteria: [
-    { id: "lead", title: "Lead authority and mandate",
-      hint: "Who is legally competent to assess a possible public-health event, and which other bodies hold separate, narrower powers here?",
-      rubric: ["No lead or wrong lead; agencies’ powers conflated.", "Lead identified but responsibilities or limits remain vague.", "Health lead identified for public-health assessment; separate sectoral and technical powers allocated correctly."] },
-    { id: "coord", title: "Inter-ministerial coordination",
-      hint: "One shared situation picture beats separate updates. Think time limits, named workstreams and owners.",
-      rubric: ["No joint process; siloed actions or contradictory instructions.", "Informal coordination, incomplete owners or unclear escalation.", "Time-bound joint mechanism, defined workstreams, owners and one situation report."] },
-    { id: "evidence", title: "Evidence validation",
-      hint: "An AI linkage between records is not self-validating. Who checks each source stream, and in what order?",
-      rubric: ["AI score treated as fact or ignored without review.", "Some source checking but no independent human/animal validation.", "Source records reconciled separately; laboratory/veterinary validation applied where indicated."] },
-    { id: "digital", title: "Digital, cyber and data governance",
-      hint: "Treat the vendor as a source of evidence, not the judge. Keep data-protection and cyber routes distinct.",
-      rubric: ["Vendor explanation accepted or all activity labelled a breach.", "Logs/data flows requested but legal thresholds unclear.", "Evidence preserved; access and subcontractors mapped; data and cyber routes distinguished."] },
-    { id: "continuity", title: "Proportionate continuity",
-      hint: "Restrict only what is questionable. What keeps routine surveillance running in the meantime?",
-      rubric: ["Blanket shutdown or unrestricted continuation.", "Some interim safeguards but operational continuity unclear.", "Affected AI functions restricted while routine verified reporting continues."] },
-    { id: "comms", title: "Communication and documentation",
-      hint: "Who speaks for government, and how do you say “under verification” without dismissing the signal?",
-      rubric: ["Premature public claim; no audit trail.", "Qualified statement or partial decision record.", "Single evidence-based statement; written decision, trigger thresholds and review conditions."] },
+    { id: "coord", title: "Joint cross-sector assessment",
+      hint: "A platform output is not a government finding. Who validates each data stream, and which forum records the one shared position?",
+      rubric: ["Treats platform output as a government finding or lets one sector decide for another.", "Recognises joint assessment but unclear validation/endorsement route.", "Defines who validates each stream and who records the shared government position."] },
+    { id: "evidence", title: "Evidence and data lineage",
+      hint: "An AI linkage between records is not self-validating. Check each source separately, and preserve the originals, model version and change history first.",
+      rubric: ["No source verification or no preserved records.", "Partial data reconciliation or provenance request.", "Independent source validation, model/version/change record and audit trail."] },
+    { id: "lead", title: "Mandate allocation",
+      hint: "Who leads the public-health assessment, and which bodies hold separate, narrower powers over animal data, the system, personal data and any cyber question?",
+      rubric: ["Agencies’ powers are conflated.", "Most actors identified but decision rights remain unclear.", "Lead, sector authorities, system owner, data controller and conditional cyber/data functions are distinct."] },
+    { id: "digital", title: "Data-sharing and legal safeguards",
+      hint: "Share what each authority needs and no more. Which law actually in force applies, where are the data, and who has had access?",
+      rubric: ["Shares all data indiscriminately or blocks all sharing without basis.", "Identifies privacy concerns but no workable route.", "Defines minimum necessary data, lawful basis, access, location and records."] },
+    { id: "continuity", title: "Continuity and proportionality",
+      hint: "Restrict only what is questionable. What keeps routine surveillance running, what is the fallback, and when can the model come back?",
+      rubric: ["Blanket shutdown or unrestricted automated recommendations.", "Some controls but continuity/rollback unclear.", "Restricts disputed model/automated functions while keeping verified routine services operating."] },
+    { id: "comms", title: "Written coordination decision",
+      hint: "One shared situation report beats separate updates. Who owns each action, by when, and what triggers escalation or restoring the model?",
+      rubric: ["No joint record or no owners/deadlines.", "Partial joint note with gaps.", "One situation report, owners, deadlines, triggers and review point."] },
   ],
 
   bands: [
     [10, "Robust coordination"],
     [7, "Workable with material gaps"],
     [4, "Fragmented response"],
-    [0, "Unsafe or institutionally confused response"],
+    [0, "Unsafe or legally confused response"],
   ],
 
   countries: {},
@@ -83,26 +83,26 @@ CASE2.countries.India = {
   brief: "NCDC/IDSP, the affected State Health Departments and state veterinary authorities will jointly verify the apparent signal. Human-health records and animal-health records will be reconciled against originating systems; no outbreak is confirmed. The AI-generated event label and automated resource recommendations remain under review, while routine surveillance continues through verified channels. The platform operator will preserve logs and obtain a documented explanation of the vendor access. CERT-In notification will be made if the facts meet the applicable reportable-incident category. A joint health–animal health–digital/cyber decision record will define the authority, actions, deadlines and conditions for restoring the affected functions.",
   options: {
     lead: [
-      { t: "NCDC/IDSP leads the public-health assessment with the State Surveillance Units; animal-health, digital and cyber bodies keep their own powers", p: 2 },
+      { t: "NCDC/IDSP leads with the states; veterinary bodies, the platform owner, MeitY (advice only) and CERT-In keep separate roles", p: 2 },
       { t: "NCDC leads the response, with the other agencies helping as and when needed", p: 1 },
       { t: "MeitY leads the whole response, since the problem began with an AI platform update and a digital system", p: 0 },
       { t: "The platform vendor leads, as it understands the model, the data flows and the update best", p: 0 },
     ],
     coord: [
-      { t: "A time-bound joint cell: NCDC, both states, DAHD/state veterinary, digital and cyber workstreams with named owners and one situation report", p: 2 },
-      { t: "Officials from the two states and the ministries share updates by phone and email as information arrives", p: 1 },
+      { t: "States/IDSP validate human records and DAHD/state vets animal records; a time-bound NCDC-led joint cell records one position", p: 2 },
+      { t: "NCDC and both states meet to review the LANTERN alert together, without settling who validates which records", p: 1 },
       { t: "Each state and ministry acts on its own findings and sends its own instructions to districts and facilities", p: 0 },
     ],
     evidence: [
-      { t: "Reconcile human records with originating facilities via IDSP, and have animal-health authorities check the livestock records separately", p: 2 },
+      { t: "Reconcile human records via IDSP and livestock records via animal-health authorities separately; preserve originals and model output", p: 2 },
       { t: "Ask the State Surveillance Unit to delete the duplicate human-health entries, then rerun the LANTERN dashboard to see if the cluster remains", p: 1 },
       { t: "Treat the cross-state cluster as confirmed, because the platform independently links human and animal records", p: 0 },
     ],
     digital: [
-      { t: "Preserve logs; get the vendor’s ticket, staff, subprocessors and approvals; report to CERT-In within 6 hours only if it is a covered incident", p: 2 },
-      { t: "Ask the vendor for a written explanation of the access and review the logs once the health picture is clearer", p: 1 },
-      { t: "Accept the vendor’s statement that an approved subcontractor carried out routine maintenance", p: 0 },
-      { t: "Declare a cyberattack and report every unusual log entry to CERT-In as a confirmed breach", p: 0 },
+      { t: "Share only needed fields; map data accessed, location and processors; apply only DPDP provisions in force; CERT-In if covered", p: 2 },
+      { t: "Note the privacy risk and ask the vendor what data it saw, without setting a basis for sharing between agencies", p: 1 },
+      { t: "Share the full patient line lists with every agency and the vendor to speed up the review", p: 0 },
+      { t: "Treat every DPDP Act obligation as already in force and block all data sharing until the review ends", p: 0 },
     ],
     continuity: [
       { t: "Put the AI event label and resource recommendations under review; keep routine IDSP reporting with manual checks; no supply moves without approval", p: 2 },
@@ -110,65 +110,65 @@ CASE2.countries.India = {
       { t: "Switch off the entire LANTERN platform, including routine reporting, until the vendor ships a fix", p: 0 },
     ],
     comms: [
-      { t: "MoHFW leads one statement: signal under joint verification, no outbreak confirmed; written decision with owners, deadlines and restore conditions", p: 2 },
-      { t: "Tell the journalist the matter is being looked into, without recording a formal decision", p: 1 },
-      { t: "Announce a possible zoonotic event spanning Assam and Meghalaya so the public can take precautions", p: 0 },
+      { t: "Joint written decision and one situation report: owners, deadlines, escalation triggers, restore conditions; MoHFW speaks", p: 2 },
+      { t: "Circulate a short joint note of the meeting, without owners, deadlines or review point", p: 1 },
+      { t: "Each agency keeps its own notes, and a possible zoonotic event across Assam and Meghalaya is announced", p: 0 },
     ],
   },
 };
 
 CASE2.countries.Kenya = {
   code: "2B", title: "The Cross-County Signal",
-  scenario: "LANTERN is used by a small group of county health departments and veterinary offices in a cross-county surveillance pilot. After the update, it links routine respiratory notifications from two county facilities with animal-health observations submitted by county veterinary officers. The dashboard displays a national biosecurity warning, but one county says the human-health records were duplicated during a system migration and another says the livestock observations were never formally confirmed. Kenya CDC asks for the underlying data so it can assess the signal. The Ministry of Health’s digital-health team says it retains responsibility for health informatics and the platform’s technical administration under the current institutional arrangement. County officials are uncertain whether they should continue submitting records through LANTERN or revert to existing reporting channels. A vendor support account has accessed the regional tenant from outside Kenya, and the vendor says a subcontractor performed routine troubleshooting. The Office of the Data Protection Commissioner has not received a formal incident report because the nature of the access is unclear.",
+  scenario: "LANTERN is used by a small group of county health departments and veterinary offices in a cross-county surveillance pilot. After the update, it links routine respiratory notifications from two county facilities with animal-health observations submitted by county veterinary officers. The dashboard displays a national biosecurity warning and an automated recommendation to pre-position county test kits and supplies, but one county says the human-health records were duplicated during a system migration and another says the livestock observations were never formally confirmed. KNPHI asks for the underlying data so it can assess the signal. The Ministry of Health’s digital-health team says it retains responsibility for health informatics and the platform’s technical administration under the current institutional arrangement. County officials are uncertain whether they should continue submitting records through LANTERN or revert to existing reporting channels. A vendor support account has accessed the regional tenant from outside Kenya, and the vendor says a subcontractor performed routine troubleshooting. The Office of the Data Protection Commissioner has not received a formal incident report because the nature of the access is unclear.",
   know: [
-    "Kenya CDC’s 2026 Order gives it national surveillance, early-warning, biosurveillance, laboratory-network and zoonotic-risk coordination functions.",
-    "The Order also leaves specified health-informatics functions with the Ministry of Health, creating an operational seam that needs written clarification.",
+    "KNPHI, established under Legal Notice No. 14 of 2022, has a published mandate covering disease surveillance, early detection of public-health emergencies and coordination of response across national and county levels.",
+    "Under current arrangements the Ministry of Health keeps health-informatics and platform-administration functions. How these divide from KNPHI’s surveillance role has not been written down for this platform.",
     "County health and veterinary offices provide local reporting and verification; the national veterinary directorate has animal-health surveillance responsibilities.",
     "No confirmed disease event, laboratory finding, exposure or data breach has been established.",
     "The proposed vendor access may involve personal health data and cross-border processing; exact access and data categories are unknown.",
   ],
   injects: [
-    { time: "T+0", info: "Kenya CDC requests a consolidated dataset, while the Ministry of Health’s digital-health team says the platform’s authoritative record and informatics controls remain with the Ministry.", tests: "CDC–MoH mandate and data stewardship." },
+    { time: "T+0", info: "KNPHI requests a consolidated dataset, while the Ministry of Health’s digital-health team says the platform’s authoritative record and informatics controls remain with the Ministry.", tests: "KNPHI–MoH mandate and data stewardship." },
     { time: "T+20", info: "County veterinary officers say some animal-health observations are preliminary reports, not confirmed veterinary findings.", tests: "National–county and human–animal verification." },
     { time: "T+40", info: "The vendor confirms an overseas subcontractor had support access, but its contract annex does not identify the country where the support team was located.", tests: "Cross-border data transfer, subcontracting and incident triage." },
     { time: "T+60", info: "A county asks whether to suspend the whole platform. Routine reporting is still functioning through existing health channels.", tests: "Continuity, proportionality and joint public communication." },
   ],
   questions: CASE2_QUESTIONS,
   frameworks: [
-    { name: "Kenya CDC Order 2026", core: true },
+    { name: "KNPHI Legal Notice No. 14 of 2022", core: true },
     { name: "Ministry of Health health-informatics functions", core: true },
     { name: "Directorate of Veterinary Services and county veterinary offices", core: true },
     { name: "Data Protection Act 2019 and ODPC 2026 cross-border guidance", core: true },
     { name: "Computer Misuse and Cybercrimes Act 2018 / NC4", core: true },
     { name: "IHR 2005", core: true },
-    { name: "Kenya CDC as sole system owner", core: false },
+    { name: "KNPHI as sole system owner", core: false },
     { name: "NBA approval", core: false },
     { name: "ODPC as outbreak lead", core: false },
     { name: "NC4 as health incident commander", core: false },
     { name: "Immediate IHR notification", core: false },
   ],
-  brief: "Kenya CDC will coordinate the public-health assessment with the Ministry of Health, county health teams and the national veterinary authority. The Ministry retains the platform/informatics responsibilities assigned under the 2026 Order. Human and animal records will be verified separately before being treated as one event. The composite AI alert and automated resource recommendations remain paused, but routine county reporting continues through established channels. The Ministry and vendor will preserve system logs and identify all subcontractor access. ODPC and NC4 engagement will follow the relevant data-protection and cyber incident thresholds. No outbreak or IHR notification is declared on the unverified facts.",
+  brief: "KNPHI will coordinate the public-health assessment with the Ministry of Health, county health teams and the national veterinary authority. The Ministry retains the platform/informatics responsibilities under current Ministry of Health arrangements. Human and animal records will be verified separately before being treated as one event. The composite AI alert and automated resource recommendations remain paused, but routine county reporting continues through established channels. The Ministry and vendor will preserve system logs and identify all subcontractor access. ODPC and NC4 engagement will follow the relevant data-protection and cyber incident thresholds. No outbreak or IHR notification is declared on the unverified facts.",
   options: {
     lead: [
-      { t: "Kenya CDC leads the event assessment under its 2026 Order; the Ministry of Health keeps its health-informatics and platform roles", p: 2 },
-      { t: "Kenya CDC leads everything, including the platform, its data and the vendor relationship", p: 1 },
+      { t: "KNPHI leads the event assessment (LN 14 of 2022); MoH keeps informatics/platform roles; ODPC and NC4 act on their own triggers", p: 2 },
+      { t: "KNPHI leads, with the Ministry, counties and other bodies joining as and when needed", p: 1 },
+      { t: "Kenya CDC leads under the 2026 CDC Order, including as National IHR Authority", p: 0 },
       { t: "The ODPC leads, since personal health data may have been accessed from outside Kenya", p: 0 },
-      { t: "NC4 leads, because the overseas vendor access may be a cyber incident affecting national systems", p: 0 },
     ],
     coord: [
-      { t: "Joint MoH–Kenya CDC cell with county reps and a written note on record ownership, analytics validation, system access and county messages", p: 2 },
-      { t: "Kenya CDC and the Ministry talk informally while each county decides how to proceed", p: 1 },
+      { t: "Joint MoH–KNPHI cell with counties: each stream validated by its owner; written note on record ownership, validation and access", p: 2 },
+      { t: "KNPHI and the Ministry talk informally while each county decides how to proceed", p: 1 },
       { t: "Counties each decide whether to keep using LANTERN and send their own reports to whichever body asks", p: 0 },
     ],
     evidence: [
-      { t: "County teams verify human records at source; county veterinary officers and DVS verify animal reports separately before any joint view", p: 2 },
-      { t: "Kenya CDC reviews the consolidated LANTERN dataset centrally to find and remove duplicates", p: 1 },
+      { t: "Counties verify human records at source; county vets and DVS verify animal reports separately; logs and model version preserved", p: 2 },
+      { t: "KNPHI reviews the consolidated LANTERN dataset centrally to find and remove duplicates", p: 1 },
       { t: "Treat the national biosecurity warning as confirmed, because the human and animal data streams point the same way", p: 0 },
     ],
     digital: [
-      { t: "MoH and vendor preserve logs and subprocessor records; DPA/ODPC review of cross-border access; NC4 only if compromise is suspected", p: 2 },
+      { t: "Map controller/processor roles, data and foreign access; apply DPA 2019 and ODPC transfer guidance, with a DPIA if required", p: 2 },
       { t: "Ask the vendor which country its subcontractor works from and follow up after the health assessment", p: 1 },
-      { t: "Accept the vendor’s routine-troubleshooting explanation and close the access question", p: 0 },
+      { t: "Send KNPHI and the vendor the full patient-level dataset so the analysis can be rerun quickly", p: 0 },
     ],
     continuity: [
       { t: "Pause the composite AI warning and resource recommendations; counties keep reporting through existing health channels", p: 2 },
@@ -176,16 +176,16 @@ CASE2.countries.Kenya = {
       { t: "Suspend the whole platform and all reporting through it across every county, as one county suggests", p: 0 },
     ],
     comms: [
-      { t: "One agreed situation report and statement: signal under verification, no outbreak or IHR notice; single decision log with owners", p: 2 },
-      { t: "Issue a holding line that government is aware of the alert, without recording a decision", p: 1 },
-      { t: "Publish the national biosecurity warning and notify WHO under the IHR immediately", p: 0 },
+      { t: "One agreed situation report and decision log: owners, deadlines, vendor limits, restore criteria; no outbreak or IHR notice", p: 2 },
+      { t: "A short joint note of agreed actions, without owners, deadlines or restore criteria", p: 1 },
+      { t: "Publish the national warning and notify WHO now; record decisions once the event is confirmed", p: 0 },
     ],
   },
 };
 
 CASE2.countries.Mexico = {
   code: "2C", title: "The Duplicate Corridor",
-  scenario: "LANTERN is being used by a state health service as an analytics layer over routine human-health notifications. A separate data connector imports selected animal-health observations from the federal veterinary surveillance system. After the update, the dashboard shows a possible cross-sector cluster around a transport and agricultural corridor. The Dirección General de Epidemiología (DGE) sees duplicate human-health notifications from two facilities. SENASICA reports that the animal-health observations are still being checked and do not yet meet the threshold for a formal alert. A state official asks whether the Comité Estatal de Vigilancia Epidemiológica should issue an urgent public warning. A federal official asks whether the National Animal Health Emergency Device (DINESA) should be activated. The platform vendor says the model update corrected an earlier undercount, but the audit trail does not show how the correction was made. A third-party support provider had access to a shared analytics environment. A screenshot is circulating in local media, and the state government wants a single federal statement.",
+  scenario: "LANTERN is being used by a state health service as an analytics layer over routine human-health notifications. A separate data connector imports selected animal-health observations from the federal veterinary surveillance system. After the update, the dashboard shows a possible cross-sector cluster around a transport and agricultural corridor and recommends redirecting state laboratory capacity and supplies to the corridor. The Dirección General de Epidemiología (DGE) sees duplicate human-health notifications from two facilities. SENASICA reports that the animal-health observations are still being checked and do not yet meet the threshold for a formal alert. A state official asks whether the Comité Estatal de Vigilancia Epidemiológica should issue an urgent public warning. A federal official asks whether the National Animal Health Emergency Device (DINESA) should be activated. The platform vendor says the model update corrected an earlier undercount, but the audit trail does not show how the correction was made. A third-party support provider had access to a shared analytics environment. A screenshot is circulating in local media, and the state government wants a single federal statement.",
   know: [
     "The human-health signal enters through SINAVE and DGE; state and federal surveillance bodies have established verification and coordination roles.",
     "The animal-health feed is associated with SENASICA’s SIVE system; the animal observations are not yet confirmed.",
@@ -204,9 +204,9 @@ CASE2.countries.Mexico = {
     { name: "SINAVE / DGE / CONAVE / CEVE", core: true },
     { name: "SENASICA / SIVE", core: true },
     { name: "DINESA / GEESA", core: true },
-    { name: "2024 One Health guidance", core: true },
+    { name: "Guía Influenza Zoonótica (Secretaría de Salud, 2024)", core: true },
     { name: "2025 General Law on Protection of Personal Data Held by Obligated Subjects", core: true },
-    { name: "ATDT digital governance functions", core: true },
+    { name: "ATDT and the state’s own digital/IT authority", core: true },
     { name: "CIBIOGEM / LBOGM", core: false },
     { name: "Immediate DINESA activation", core: false },
     { name: "One common surveillance authority", core: false },
@@ -216,25 +216,25 @@ CASE2.countries.Mexico = {
   brief: "The DGE/SINAVE pathway will validate human-health records with the affected state authorities. SENASICA/SIVE will independently assess the animal-health observations and determine whether any veterinary emergency threshold is met. The AI-generated cross-sector linkage will not replace either authoritative record, and DINESA will not be activated solely on the basis of the model score. The platform’s update history, support access and data flows will be preserved and reviewed by the responsible digital and data-protection authorities. One coordinated public statement will report that the signal is under verification and no outbreak has been confirmed.",
   options: {
     lead: [
-      { t: "DGE via SINAVE leads the human-health assessment and SENASICA via SIVE the animal-health one; ATDT and data bodies act within their roles", p: 2 },
+      { t: "DGE/SINAVE leads human health and SENASICA/SIVE animal health; the state system owner, IT and data bodies act within their roles", p: 2 },
       { t: "The DGE leads the whole response, including the animal-health observations", p: 1 },
       { t: "SENASICA leads the response by activating DINESA straight away across the corridor", p: 0 },
       { t: "ATDT leads, since the problem was triggered by a digital platform update", p: 0 },
     ],
     coord: [
-      { t: "Joint Health/DGE–Agriculture/SENASICA–state assessment with named workstreams, review triggers and one situation report", p: 2 },
+      { t: "Joint Health/DGE–Agriculture/SENASICA–state assessment: each validates its own stream, then one shared situation report", p: 2 },
       { t: "The state health service coordinates informally with its federal contacts as needed", p: 1 },
       { t: "The state committee, SENASICA and the vendor each publish their own assessment of the corridor", p: 0 },
     ],
     evidence: [
-      { t: "Facilities reconcile duplicates in SINAVE; SENASICA checks the animal observations in SIVE separately; the AI layer overwrites neither", p: 2 },
+      { t: "Facilities reconcile duplicates in SINAVE; SENASICA checks SIVE separately; originals and model change history preserved", p: 2 },
       { t: "The state health service removes the duplicate notifications and reruns the LANTERN dashboard", p: 1 },
       { t: "Accept the vendor’s corrected count as the true number of cases, since the update fixed an undercount", p: 0 },
     ],
     digital: [
-      { t: "Preserve versions, update notes, logs and subcontractor details; assess under the 2025 data law; use the cyber channel only on evidence", p: 2 },
-      { t: "Ask the vendor to send the missing authorisation record for its subcontractor", p: 1 },
-      { t: "Label the subcontractor access a cyberattack on public health systems and say so publicly", p: 0 },
+      { t: "Map data accessed and who holds it; 2025 public-sector data law for federal records, state guarantee body for state-held ones", p: 2 },
+      { t: "Assess every record under the federal 2025 data law, without checking which records are state-held", p: 1 },
+      { t: "Give the vendor and its subcontractor full access to all records so they can fix the connector", p: 0 },
     ],
     continuity: [
       { t: "Put the composite alert and resource recommendations under controlled review while SINAVE and SIVE reporting continue", p: 2 },
@@ -242,16 +242,16 @@ CASE2.countries.Mexico = {
       { t: "Shut down LANTERN and pause routine surveillance reporting until the vendor review is finished", p: 0 },
     ],
     comms: [
-      { t: "One coordinated health-led statement: AI linkage unverified, no outbreak confirmed; joint written decision with leads and review triggers", p: 2 },
-      { t: "The state government issues its own statement saying the matter is under review", p: 1 },
-      { t: "Announce that DINESA has been activated in response to a possible zoonotic outbreak in the corridor", p: 0 },
+      { t: "Joint written decision: DGE and SENASICA leads, owners, deadlines, review triggers; one health-led statement, no outbreak", p: 2 },
+      { t: "A joint note listing the agencies involved, without owners, deadlines or review triggers", p: 1 },
+      { t: "Announce DINESA activation for a possible zoonotic outbreak; each agency keeps its own notes", p: 0 },
     ],
   },
 };
 
 CASE2.countries["Vietnam"] = {
   code: "2D", title: "The Reassigned Province",
-  scenario: "LANTERN is used by a provincial public-health service and a veterinary surveillance unit to support routine early-warning analysis. After the update, the system links human-health notifications with animal-health observations and displays a single high-priority event. The local health department believes the human records may have been duplicated during a data migration. The veterinary office says some animal observations were submitted under an earlier administrative code and may have been mapped to the wrong current locality. The provincial People’s Committee asks the Department of Health for an immediate risk assessment. The Department of Agriculture and Environment says it must first validate the veterinary reports. The platform provider says the AI system has completed its own internal review and should remain active. The Ministry of Science and Technology is asked whether the AI Law requires a national suspension. The Ministry of Public Security is separately asked to investigate possible overseas access to personal data. Each ministry receives a different fragment of the story, and no single inter-ministerial situation report exists.",
+  scenario: "LANTERN is used by a provincial public-health service and a veterinary surveillance unit to support routine early-warning analysis. After the update, the system links human-health notifications with animal-health observations and displays a single high-priority event with an automated recommendation to send provincial rapid-response teams and supplies to the affected commune. The local health department believes the human records may have been duplicated during a data migration. The veterinary office says some animal observations were submitted under an earlier administrative code and may have been mapped to the wrong current locality. The provincial People’s Committee asks the Department of Health for an immediate risk assessment. The Department of Agriculture and Environment says it must first validate the veterinary reports. The platform provider says the AI system has completed its own internal review and should remain active. The Ministry of Science and Technology is asked whether the AI Law requires a national suspension. The Ministry of Public Security is separately asked to investigate possible overseas access to personal data. Each ministry receives a different fragment of the story, and no single inter-ministerial situation report exists.",
   know: [
     "The Ministry of Health and provincial health authorities retain responsibility for public-health surveillance and assessment.",
     "The Ministry of Agriculture and Environment has national veterinary-management responsibilities; provincial veterinary services must validate animal-health data.",
@@ -273,7 +273,7 @@ CASE2.countries["Vietnam"] = {
     { name: "AI Law 134/2025/QH15", core: true },
     { name: "Personal Data Protection Law 91/2025/QH15", core: true },
     { name: "People’s Committees", core: true },
-    { name: "Law on Data Security 2026", core: false },
+    { name: "Law on Data Security 2026 (effective 1 July 2027)", core: true },
     { name: "Ministry of Science and Technology as sole incident commander", core: false },
     { name: "Automatic suspension under the AI Law", core: false },
     { name: "Ministry of Public Security as epidemiological lead", core: false },
@@ -288,17 +288,17 @@ CASE2.countries["Vietnam"] = {
       { t: "The Ministry of Public Security leads, because overseas access to personal data is suspected", p: 0 },
     ],
     coord: [
-      { t: "The People’s Committee convenes a time-limited provincial group that issues one verified situation report with owners and deadlines", p: 2 },
+      { t: "People’s Committee convenes a time-limited group; Health and veterinary chains validate their own records; one verified report", p: 2 },
       { t: "Each ministry emails the fragment it holds to the others and waits for replies", p: 1 },
       { t: "Each ministry acts on the fragment of the story it received, without a joint report", p: 0 },
     ],
     evidence: [
-      { t: "Health verifies human records with the facilities; the veterinary chain checks animal records and old administrative codes separately", p: 2 },
+      { t: "Health and the veterinary chain verify human and animal records (incl. old codes) separately; provider hands over change records", p: 2 },
       { t: "Ask the provider to rerun its internal validation on the linked human and animal records", p: 1 },
       { t: "Accept the provider’s internal review that the high-priority event is valid and act on it", p: 0 },
     ],
     digital: [
-      { t: "MOST reviews model records under the AI Law; MPS assesses overseas access under Law 91/2025; logs preserved; Data Security Law not yet in force", p: 2 },
+      { t: "Share only what each body needs; MPS assesses overseas access under Law 91/2025; Data Security Law not in force until July 2027", p: 2 },
       { t: "Collect the provider’s logs now and decide later which law applies to the overseas access", p: 1 },
       { t: "Apply the 2026 Law on Data Security now and declare the overseas access a data breach", p: 0 },
     ],
@@ -308,9 +308,9 @@ CASE2.countries["Vietnam"] = {
       { t: "Suspend the system nationwide, since the AI Law requires shutdown after a serious anomaly", p: 0 },
     ],
     comms: [
-      { t: "Health-led coordinated statement: linkage under review, no outbreak confirmed; joint decision with owners, deadlines and restore conditions", p: 2 },
-      { t: "The People’s Committee says the matter is being studied, without a written decision", p: 1 },
-      { t: "Announce a provincial outbreak alert and an overseas cyberattack on health data", p: 0 },
+      { t: "Joint written decision and one situation report: owners, deadlines, restore or suspension conditions; health-led statement", p: 2 },
+      { t: "A joint note naming the agencies involved, without owners, deadlines or review point", p: 1 },
+      { t: "Announce an outbreak and an overseas cyberattack; each ministry records its own actions", p: 0 },
     ],
   },
 };
